@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Εγχειρίδιο Χρήσης — Σήμερα</title>
+  <meta name="description" content="Αναλυτικός οδηγός χρήσης και εγχειρίδιο λειτουργιών για την εφαρμογή «Σήμερα» — 100% δωρεάν, εκτός σύνδεσης εορτολόγιο και καθημερινό ταμπλό για Android." />
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1024" media="(prefers-color-scheme: dark)" />
+
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f6f7fb; --card: #ffffff; --text: #12172b; --muted: #5b6480;
+      --line: rgba(18,23,43,.1); --blue: #1f4e79; --sun: #b86a00;
+      --sun-soft: rgba(255,152,0,.12); --blue-soft: rgba(0,174,239,.09);
+      --green-soft: rgba(16,185,129,.12); --green: #059669;
+      --glow: rgba(255,166,43,.35);
+      --shadow: 0 30px 60px -30px rgba(18,23,43,.25), 0 2px 6px rgba(18,23,43,.04);
+      --toc-bg: rgba(255,255,255,.92);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1024; --card: #151c38; --text: #eef1fb; --muted: #9aa4c4;
+        --line: rgba(238,241,251,.1); --blue: #4cc3f5; --sun: #ffb84d;
+        --sun-soft: rgba(255,184,77,.12); --blue-soft: rgba(76,195,245,.12);
+        --green-soft: rgba(52,211,153,.15); --green: #34d399;
+        --glow: rgba(255,166,43,.22);
+        --shadow: 0 30px 60px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(238,241,251,.04);
+        --toc-bg: rgba(21,28,56,.92);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
+    h1, h2, h3, h4 { font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    /* Nav */
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: rgba(246,247,251,.85);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow .3s ease;
+    }
+    @media (prefers-color-scheme: dark) {
+      .nav-wrap { background: rgba(11,16,36,.85); }
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; position: relative; }
+    .brand { display: flex; align-items: center; gap: .6rem; font: 700 1.15rem "Manrope", sans-serif; letter-spacing: -.02em; text-decoration: none; color: var(--text); }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; display: block; }
+    .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: .95rem; font-weight: 500; transition: color .2s; }
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .nav-link.active { font-weight: 600; color: var(--sun); }
+
+    /* Lang Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      position: relative;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(18,23,43,.04);
+    }
+    .lang-switcher button {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font: 600 0.78rem/1 "Inter", sans-serif;
+      transition: color 0.2s ease;
+    }
+    .lang-switcher button.active { color: var(--text); }
+    .lang-switcher .thumb {
+      position: absolute;
+      top: 3px; bottom: 3px; left: 3px;
+      width: calc(50% - 3px);
+      background: var(--sun-soft);
+      border: 1px solid rgba(255, 152, 0, 0.25);
+      border-radius: 999px;
+      transition: transform 0.25s cubic-bezier(0.3, 0.8, 0.3, 1);
+    }
+    .lang-switcher[data-lang="en"] .thumb { transform: translateX(100%); }
+
+    /* Page Hero */
+    .page-hero {
+      position: relative; padding: 4.5rem 0 2.5rem;
+      background: radial-gradient(56rem 30rem at 50% -6rem, var(--glow), transparent 70%);
+      text-align: left;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: var(--sun-soft); color: var(--sun);
+      border: 1px solid rgba(255, 152, 0, 0.25);
+      padding: .3rem .85rem; border-radius: 999px;
+      font-size: .8rem; font-weight: 600; margin-bottom: 1.25rem;
+    }
+    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sun); }
+    h1 { font-size: clamp(2.4rem, 6.5vw, 3.8rem); margin-bottom: .8rem; text-align: left; }
+    h1 span { background: linear-gradient(100deg,#ffb400,#ff6a00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { font-size: 1.15rem; color: var(--muted); max-width: 36em; margin: 0 0 1.5rem; text-align: left; }
+
+    /* Search Bar */
+    .search-bar-wrap {
+      max-width: 640px; margin: 1.5rem 0 1rem; position: relative; text-align: left;
+    }
+    .search-bar {
+      position: relative; width: 100%;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 0.95rem 1.25rem 0.95rem 3.2rem;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+      box-shadow: var(--shadow);
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+    .search-bar input:focus {
+      outline: none;
+      border-color: rgba(255, 166, 43, 0.5);
+      box-shadow: 0 10px 25px -5px rgba(255, 152, 0, 0.15), var(--shadow);
+    }
+    .search-icon {
+      position: absolute; left: 1.15rem; top: 50%;
+      transform: translateY(-50%); width: 20px; height: 20px;
+      color: var(--muted); pointer-events: none;
+    }
+
+    /* Main layout with sidebar TOC */
+    .manual-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      margin-bottom: 5rem;
+    }
+
+    /* Sticky Sidebar / TOC */
+    .toc-card {
+      position: sticky;
+      top: 5rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.4rem 1.2rem;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 6.5rem);
+      overflow-y: auto;
+      text-align: left;
+    }
+    .toc-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.5rem;
+      text-align: left;
+    }
+    .toc-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      text-align: left;
+      align-items: stretch;
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 0.6rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background .2s, color .2s;
+    }
+    .toc-link span {
+      flex-shrink: 0;
+      min-width: 1.35rem;
+      text-align: left;
+    }
+    .toc-link:hover {
+      background: var(--blue-soft);
+      color: var(--text);
+    }
+    .toc-link.active {
+      background: var(--sun-soft);
+      color: var(--sun);
+      font-weight: 600;
+    }
+    .toc-link svg {
+      width: 16px; height: 16px; flex-shrink: 0;
+    }
+
+    /* Content Area */
+    .content-area {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    /* Section Styling */
+    .manual-section {
+      scroll-margin-top: 5.5rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 2.25rem 2.25rem;
+      box-shadow: var(--shadow);
+      transition: border-color .25s ease;
+    }
+    .manual-section:hover {
+      border-color: rgba(255,166,43,.3);
+    }
+    @media (prefers-color-scheme: dark) {
+      .manual-section:hover { border-color: rgba(76,195,245,.25); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #ff9500 0%, #e65100 100%);
+      color: #fff; flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(230,81,0,.25);
+    }
+    .section-icon.blue {
+      background: linear-gradient(135deg, #00aeef 0%, #1f4e79 100%);
+      box-shadow: 0 4px 14px rgba(0,174,239,.25);
+    }
+    .section-icon.green {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      box-shadow: 0 4px 14px rgba(16,185,129,.25);
+    }
+    .section-icon.purple {
+      background: linear-gradient(135deg, #a855f7 0%, #6b21a8 100%);
+      box-shadow: 0 4px 14px rgba(168,85,247,.25);
+    }
+    .section-icon svg { width: 24px; height: 24px; }
+    .section-header h2 { font-size: 1.6rem; color: var(--text); }
+
+    .section-body p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+    .section-body p strong {
+      color: var(--text);
+    }
+    .section-body h3 {
+      font-size: 1.22rem;
+      margin: 1.6rem 0 0.75rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Grids & Cards inside sections */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+    .feature-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.15rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: transform .2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-2px);
+    }
+    .feature-card b {
+      font-size: 0.95rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .feature-card span {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .feature-card .chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      width: fit-content;
+      margin-top: 0.35rem;
+      background: var(--sun-soft);
+      color: var(--sun);
+    }
+
+    /* Tip & Note callouts */
+    .callout {
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .callout.tip {
+      background: var(--green-soft);
+      border: 1px solid rgba(16,185,129,.25);
+      color: var(--text);
+    }
+    .callout.tip .callout-icon {
+      color: var(--green);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .callout.note {
+      background: var(--blue-soft);
+      border: 1px solid rgba(0,174,239,.25);
+      color: var(--text);
+    }
+    .callout.note .callout-icon {
+      color: var(--blue);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .callout.warning {
+      background: var(--sun-soft);
+      border: 1px solid rgba(255,152,0,.25);
+      color: var(--text);
+    }
+    .callout.warning .callout-icon {
+      color: var(--sun);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .callout-icon svg { width: 20px; height: 20px; }
+
+    /* Step List */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin: 1.2rem 0;
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 2.2rem 1fr;
+      gap: 0.85rem;
+      align-items: start;
+    }
+    .step-num {
+      width: 2.2rem; height: 2.2rem;
+      border-radius: 10px;
+      background: var(--sun-soft);
+      color: var(--sun);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: grid; place-items: center;
+    }
+    .step-content b {
+      display: block;
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 0.2rem;
+    }
+    .step-content p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* List items */
+    .manual-list {
+      padding-left: 1.35rem;
+      margin: 0.6rem 0 1rem;
+      color: var(--muted);
+    }
+    .manual-list li {
+      margin-bottom: 0.45rem;
+      font-size: 0.95rem;
+    }
+    .manual-list strong {
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0 3.5rem; display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: space-between; color: var(--muted); font-size: .9rem;
+      border-top: 1px solid var(--line);
+    }
+    footer a { color: var(--blue); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; gap: 1.25rem; }
+
+    /* Mobile Responsive */
+    @media (max-width: 900px) {
+      .manual-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .toc-card {
+        position: static;
+        max-height: none;
+        width: 100%;
+        text-align: left;
+        margin-bottom: 1rem;
+      }
+      .manual-section {
+        padding: 1.5rem 1.25rem;
+      }
+      .section-header h2 { font-size: 1.35rem; }
+      .section-header { gap: 0.75rem; }
+      .section-icon { width: 40px; height: 40px; border-radius: 11px; }
+      .section-icon svg { width: 20px; height: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="../"><img src="../icon.png" alt="" width="36" height="36" />Σήμερα</a>
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="../" class="nav-link" id="nav-home">Αρχική</a>
+            <a href="../Manual/" class="nav-link active" id="nav-manual">Οδηγός Χρήσης</a>
+            <a href="../FAQ/" class="nav-link" id="nav-faq">FAQ</a>
+            <a href="../Privacy/" class="nav-link" id="nav-privacy">Απόρρητο</a>
+          </div>
+          <div class="lang-switcher" id="switcher" data-lang="el" role="group" aria-label="Language">
+            <span class="thumb" aria-hidden="true"></span>
+            <button id="btn-el" class="active" aria-pressed="true" onclick="setLang('el')">EL</button>
+            <button id="btn-en" aria-pressed="false" onclick="setLang('en')">EN</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ΕΛΛΗΝΙΚΑ -->
+  <div id="content-el">
+    <header class="page-hero">
+      <div class="wrap">
+        <div class="hero-badge"><span class="badge">Επίσημο Εγχειρίδιο Χρήσης</span></div>
+        <h1>Οδηγός <span>Χρήσης.</span></h1>
+        <p class="sub">Πλήρης οδηγός λειτουργιών, παραμετροποίησης και δυνατοτήτων για την εφαρμογή «Σήμερα».</p>
+        
+        <div class="search-bar-wrap">
+          <div class="search-bar">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="manual-search-el" placeholder="Αναζήτηση στον οδηγό χρήσης..." aria-label="Αναζήτηση οδηγού" oninput="filterManual('el')" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="manual-layout">
+        <!-- Sidebar TOC -->
+        <aside class="toc-card" aria-label="Πίνακας Περιεχομένων">
+          <div class="toc-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Περιεχομενα
+          </div>
+          <nav class="toc-nav">
+            <a href="#intro" class="toc-link"><span>1.</span> Εισαγωγή &amp; Αρχές</a>
+            <a href="#onboarding" class="toc-link"><span>2.</span> Πρώτα Βήματα &amp; Άδειες</a>
+            <a href="#hub" class="toc-link"><span>3.</span> Κεντρικό Ταμπλό &amp; Χειρονομίες</a>
+            <a href="#contacts" class="toc-link"><span>4.</span> Επαφές, Εορτές &amp; Ευχές</a>
+            <a href="#calendar" class="toc-link"><span>5.</span> Ημερολόγιο Συσκευής</a>
+            <a href="#orthodoxy" class="toc-link"><span>6.</span> Ορθοδοξία &amp; Πίστη</a>
+            <a href="#utilities" class="toc-link"><span>7.</span> Εργαλεία &amp; Εγκυκλοπαίδεια</a>
+            <a href="#notifications" class="toc-link"><span>8.</span> Ειδοποιήσεις</a>
+            <a href="#widgets" class="toc-link"><span>9.</span> Widgets Αρχικής Οθόνης</a>
+            <a href="#customization" class="toc-link"><span>10.</span> Πρόσθετα &amp; Αντίγραφα</a>
+            <a href="#troubleshooting" class="toc-link"><span>11.</span> Αξιοπιστία &amp; Μπαταρία</a>
+          </nav>
+        </aside>
+
+        <!-- Content Sections -->
+        <div class="content-area" id="manual-sections-el">
+          
+          <!-- 1. Intro -->
+          <section class="manual-section" id="intro">
+            <div class="section-header">
+              <div class="section-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="12 6 12 12 14 14"/></svg>
+              </div>
+              <h2>1. Εισαγωγή &amp; Βασικές Αρχές</h2>
+            </div>
+            <div class="section-body">
+              <p>Το <strong>«Σήμερα»</strong> αποτελεί ένα ολοκληρωμένο, σύγχρονο καθημερινό ταμπλό και εορτολόγιο για συσκευές Android. Σχεδιάστηκε εκ του μηδενός πάνω στις αρχές της ταχύτητας, της αισθητικής αρτιότητας και του απόλυτου σεβασμού στην ιδιωτικότητα.</p>
+              
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>100% Δωρεάν για Πάντα</b>
+                  <span>Χωρίς συνδρομές, χωρίς αγορές εντός εφαρμογής, χωρίς κλειδωμένες λειτουργίες.</span>
+                  <span class="chip">ΔΩΡΕΑΝ</span>
+                </div>
+                <div class="feature-card">
+                  <b>Προστασία Απορρήτου εξ Ορισμού</b>
+                  <span>Κανένας ιχνηλάτης, καμία διαφήμιση. Όλα τα δεδομένα σας παραμένουν αυστηρά στη συσκευή σας.</span>
+                  <span class="chip">ΙΔΙΩΤΙΚΟΤΗΤΑ</span>
+                </div>
+                <div class="feature-card">
+                  <b>Πλήρως Εκτός Σύνδεσης</b>
+                  <span>Το εορτολόγιο, οι βίοι αγίων, οι αργίες και τα αστρονομικά στοιχεία λειτουργούν χωρίς ίντερνετ.</span>
+                  <span class="chip">ΧΩΡΙΣ ΙΝΤΕΡΝΕΤ</span>
+                </div>
+                <div class="feature-card">
+                  <b>Τοπική Κρυπτογράφηση Δεδομένων</b>
+                  <span>Όλες οι τοπικές βάσεις δεδομένων είναι συμπιεσμένες και προστατευμένες με ισχυρή τοπική κρυπτογράφηση στη συσκευή σας.</span>
+                  <span class="chip">ΑΣΦΑΛΕΙΑ</span>
+                </div>
+                <div class="feature-card">
+                  <b>Κληρονομιά 10 Ετών</b>
+                  <span>Αποτελεί τη φυσική αναγέννηση της αγαπημένης «Ατζέντας», ριζικά εκσυγχρονισμένης.</span>
+                  <span class="chip">ΠΑΡΑΔΟΣΗ</span>
+                </div>
+                <div class="feature-card">
+                  <b>Δίγλωσση (Ελληνικά &amp; English)</b>
+                  <span>Πλήρης υποστήριξη Ελληνικών και Αγγλικών με άμεση εναλλαγή εντός της εφαρμογής και μεταφρασμένες βάσεις δεδομένων.</span>
+                  <span class="chip">ΓΛΩΣΣΑ</span>
+                </div>
+              </div>
+
+              <div class="callout note">
+                <div class="callout-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div>
+                  <strong>Σημείωση Έκδοσης:</strong> Η εφαρμογή διατίθεται στο Google Play (<em>Ανοιχτή Δοκιμή</em>) καθώς και μέσω <em>GitHub Releases</em>, ανεπτυγμένη με μεράκι χωρίς διαφημίσεις ή κερδοσκοπικό χαρακτήρα.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Getting Started -->
+          <section class="manual-section" id="onboarding">
+            <div class="section-header">
+              <div class="section-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </div>
+              <h2>2. Πρώτα Βήματα &amp; Δικαιώματα</h2>
+            </div>
+            <div class="section-body">
+              <p>Κατά την πρώτη εκκίνηση της εφαρμογής, θα σας υποδεχτεί ένας ανανεωμένος οδηγός <strong>5 βημάτων</strong> που σας βοηθά να ρυθμίσετε γρήγορα τις βασικές προτιμήσεις σας (και μπορείτε να τον ανοίξετε ξανά από <em>Ρυθμίσεις &rarr; Περισσότερα &rarr; Οδηγός Εφαρμογής</em>):</p>
+
+              <div class="step-list">
+                <div class="step-item">
+                  <div class="step-num">1</div>
+                  <div class="step-content">
+                    <b>Καλωσόρισμα &amp; Επιλογή Γλώσσας</b>
+                    <p>Σύντομη παρουσίαση των βασικών πυλώνων της εφαρμογής (λειτουργία εκτός σύνδεσης, χωρίς διαφημίσεις, απόλυτη ελευθερία) με άμεσο επιλογέα γλώσσας <strong>Ελληνικά / English</strong> στην κορυφή.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">2</div>
+                  <div class="step-content">
+                    <b>Άδεια Επαφών ή Τοπική Βάση</b>
+                    <p>Σας ζητείται άδεια πρόσβασης στις επαφές σας (<strong>αποκλειστικά τοπικά</strong>) για αυτόματη εύρεση εορτών και γενεθλίων, ή εναλλακτικά μπορείτε να επιλέξετε <strong>«Χρήση Μόνο Βάσης Εφαρμογής»</strong> χωρίς καμία άδεια.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">3</div>
+                  <div class="step-content">
+                    <b>Ημερήσια Ειδοποίηση</b>
+                    <p>Ορίζετε την επιθυμητή ώρα (προεπιλογή <strong>09:00 π.μ.</strong>) για την καθημερινή πρωινή ειδοποίηση των εορτών.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">4</div>
+                  <div class="step-content">
+                    <b>Επιλογή Επιπέδου Δυνατοτήτων</b>
+                    <p>Επιλέγετε το προφίλ που σας ταιριάζει (<strong>Βασικό</strong>, <strong>Καθημερινό</strong>, <strong>Ορθόδοξο</strong> ή <strong>Πλήρες</strong>) ώστε η εφαρμογή να κατεβάσει και να ενεργοποιήσει αυτόματα τα αντίστοιχα πρόσθετα.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">5</div>
+                  <div class="step-content">
+                    <b>Εξερεύνηση &amp; Έναρξη</b>
+                    <p>Ολοκλήρωση της αρχικής παραμετροποίησης και μετάβαση στο κεντρικό ταμπλό.</p>
+                  </div>
+                </div>
+              </div>
+
+              <h3>Γιατί ζητούνται τα συγκεκριμένα δικαιώματα:</h3>
+              <ul class="manual-list">
+                <li><strong>Επαφές:</strong> Επιτρέπει την ανάγνωση ονομάτων και γενεθλίων των επαφών σας για να εμφανίζονται στις αντίστοιχες κάρτες και υπενθυμίσεις. Κανένα δεδομένο επαφής δεν εξέρχεται ποτέ από το κινητό σας.</li>
+                <li><strong>Ειδοποιήσεις:</strong> Απαιτείται σε Android 13+ ώστε η εφαρμογή να μπορεί να εμφανίζει την πρωινή ειδοποίηση εορτολογίου.</li>
+                <li><strong>Τοποθεσία:</strong> Χρησιμοποιείται αποκλειστικά για τον ακριβή υπολογισμό της ανατολής/δύσης ηλίου και σελήνης και την πρόγνωση καιρού στην περιοχή σας. Μπορείτε εναλλακτικά να ορίσετε την πόλη σας χειροκίνητα.</li>
+              </ul>
+
+              <h3>3 Λειτουργίες Τοποθεσίας &amp; Ιδιωτικότητα</h3>
+              <p>Η εφαρμογή σέβεται απόλυτα την ιδιωτικότητά σας προσφέροντας 3 εναλλακτικούς τρόπους εντοπισμού:</p>
+              <ul class="manual-list">
+                <li><strong>GPS Υψηλής Ακρίβειας:</strong> Αυτόματος εντοπισμός μέσω των αισθητήρων τοποθεσίας της συσκευής για μέγιστη ακρίβεια σε αστρονομικά και καιρικά δεδομένα.</li>
+                <li><strong>Εκτίμηση μέσω Δικτύου (Χωρίς GPS):</strong> Αυτόματη εκτίμηση της πόλης σας μέσω της σύνδεσης δικτύου, χωρίς να χρειάζεται να παραχωρήσετε άδεια τοποθεσίας GPS στη συσκευή.</li>
+                <li><strong>Χειροκίνητη Επιλογή Πόλης (100% Εκτός Σύνδεσης):</strong> Επιλογή της πόλης σας από έτοιμο κατάλογο ή εισαγωγή συντεταγμένων, με μηδενική πρόσβαση σε αισθητήρες ή εξωτερικές κλήσεις δικτύου.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 3. Hub -->
+          <section class="manual-section" id="hub">
+            <div class="section-header">
+              <div class="section-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+              <h2>3. Κεντρικό Ταμπλό</h2>
+            </div>
+            <div class="section-body">
+              <p>Το <strong>κεντρικό ταμπλό</strong> είναι η καρδιά της εφαρμογής. Περιλαμβάνει διαδραστικές κάρτες που σας δίνουν όλη την πληροφορία της ημέρας με μία ματιά.</p>
+
+              <h3>Χειρονομίες, Γρήγορη Πλοήγηση &amp; Καθημερινή Κοινοποίηση</h3>
+              <p>Η πλοήγηση στην εφαρμογή είναι ταχύτατη και υποστηρίζει φυσικές χειρονομίες αφής και εργαλεία άμεσης πρόσβασης:</p>
+              <ul class="manual-list">
+                <li><strong>Σύρσιμο Αριστερά / Δεξιά:</strong> Σύρετε το δάχτυλό σας οριζόντια στην κεντρική οθόνη για να μεταβείτε άμεσα στην επόμενη ή προηγούμενη ημέρα.</li>
+                <li><strong>Κουμπί «Σήμερα»:</strong> Εάν έχετε περιηγηθεί σε μελλοντικές ή περασμένες ημερομηνίες, πατώντας το κουμπί «Σήμερα» στην κάτω μπάρα επιστρέφετε αυτόματα στην τρέχουσα μέρα.</li>
+                <li><strong>Επιλογέας Ημερομηνίας:</strong> Πατήστε πάνω στον τίτλο της ημερομηνίας στην κορυφή για να ανοίξει το πλήρες ημερολόγιο και να επιλέξετε απευθείας οποιοδήποτε έτος, μήνα ή ημέρα.</li>
+                <li><strong>Κουμπί Γρήγορης Μετάβασης (Quick Jump):</strong> Αιωρούμενο ημιδιαφανές κουμπί που ανοίγει πίνακα ευρετηρίου για άμεση μετάβαση σε οποιαδήποτε ενεργή κάρτα (με ενδείξεις καρφιτσωμένων καρτών και πλήθους επαφών/γεγονότων).</li>
+                <li><strong>Γρήγορο Μενού Κάρτας:</strong> Ανοίξτε από κάθε κάρτα (ή με παρατεταμένο πάτημα) το μενού ενεργειών για άμεση αλλαγή στυλ, μετακίνηση, προσαρμογή διάταξης ή απόκρυψη.</li>
+                <li><strong>Μπάρα Ενημερωτικών Μετρητών &amp; Λειτουργία Ζεν:</strong> Προαιρετική κορυφαία μπάρα μετρητών ημέρας (εορτάζοντες, γενέθλια, συμβάντα, υπενθυμίσεις), καθώς και ήρεμη διαδραστική σκηνή αιώρας όταν απενεργοποιήσετε όλες τις κάρτες.</li>
+                <li><strong>Καθημερινή Κοινοποίηση (Daily Share):</strong> Δημιουργία και εξαγωγή όμορφης κάρτας σύνοψης της ημέρας (1080px, μορφή <strong>4:5 Πορτρέτο</strong> ή <strong>9:16 Story</strong>) με επιλογή φόντου: <em>Εικόνα Εβδομάδας</em>, <em>Καιρός (Ζωντανός Ουρανός)</em> ή <em>Μινιμαλιστικό</em>.</li>
+              </ul>
+
+              <h3>Κάρτα Ημερομηνίας &amp; 6 Στυλ Σχεδίασης</h3>
+              <p>Η κορυφαία κάρτα της ημέρας διαθέτει 6 μοναδικά εικαστικά στυλ, τα οποία μπορείτε να επιλέξετε από την προσαρμογή διάταξης:</p>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Καλλιτεχνική Τυπογραφία</b>
+                  <span>Καλλιτεχνική τυπογραφία υψηλής αισθητικής και κομψότητας.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Επιτραπέζιος Ημεροδείκτης</b>
+                  <span>Κλασικό στυλ γραφείου με διακοσμητικούς κρίκους και διάτρητο φύλλο.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Μοντέρνο Μινιμαλιστικό</b>
+                  <span>Καθαρή, λιτή σχεδίαση με διακριτικά πλαίσια πληροφοριών.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Ρετρό Πινακίδα</b>
+                  <span>Κλασικό μηχανικό στυλ με έντονο βάθος και χαρακτήρα.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Συμπαγής Κορδέλα</b>
+                  <span>Οριζόντια διάταξη εξοικονόμησης χώρου για άμεση επισκόπηση.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Μοντέρνο Widget</b>
+                  <span>Σύγχρονη μινιμαλιστική αισθητική εμπνευσμένη από iOS calendar widget.</span>
+                </div>
+              </div>
+
+              <h3>Εορταστικά Εφέ &amp; 25 Διαδραστικές Εκπλήξεις</h3>
+              <p>Η Κάρτα Ημερομηνίας ζωντανεύει αυτόματα σε 25 μεγάλες εορτές, επετείους και εποχές του χρόνου με ειδικά κινούμενα γραφικά εφέ:</p>
+              <ul class="manual-list">
+                <li><strong>Εθνικές Επέτειοι (25η Μαρτίου, 28η Οκτωβρίου &amp; 1η Οκτωβρίου Κύπρου):</strong> Γαλανόλευκα (και κυπριακά) σημαιάκια που κυματίζουν στην κορυφή της κάρτας και θεαματική <strong>εναέρια επίδειξη Rafale F3R</strong>!</li>
+                <li><strong>Πρωταπριλιά (1η Απριλίου) &amp; Τρίτη/Παρασκευή 13:</strong> Την Πρωταπριλιά η κάρτα εμφανίζει ανάποδα «32 Μαρτίου» και γυρίζει με 3D εφέ στο πάτημα· την Παρασκευή ή Τρίτη και 13 εμφανίζεται μαύρη γάτα που νιαουρίζει στο άγγιγμα!</li>
+                <li><strong>Πάσχα, Μεγάλη Εβδομάδα &amp; Ανάσταση:</strong> Διαδραστικό τσούγκρισμα πασχαλινών αυγών, Σταυροί του Γολγοθά, Επιτάφιος, αναστάσιμα κεριά, πυροτεχνήματα Ανάστασης και διαδραστική κάρτα ευχών.</li>
+                <li><strong>Χριστούγεννα, Θεοφάνεια &amp; Πρωτοχρονιά:</strong> Χριστουγεννιάτικα λαμπιόνια, στολισμένο δέντρο, Άστρο Βηθλεέμ, περιστέρι των Θεοφανείων, πρωτοχρονιάτικα πυροτεχνήματα, διαδραστικά δώρα και κάρτα ευχών Πρωτοχρονιάς.</li>
+                <li><strong>Παραδοσιακά &amp; Εποχιακά Έθιμα:</strong> Χαρταετός Καθαράς Δευτέρας, Τσικνοπέμπτη, βραχιολάκι «Μάρτης», πρωτομαγιάτικο στεφάνι, καλοκαιρινό καραβάκι &amp; φάρος, αυγουστιάτικη πανσέληνος, φθινοπωρινό σαλιγκάρι με ουράνιο τόξο, χιονισμένη καλύβα &amp; χιονάνθρωπος σε χιονόπτωση, ανοιξιάτικη πεταλούδα.</li>
+                <li><strong>Διαδραστικό Κομφετί:</strong> Πατώντας πάνω στον μεγάλο αριθμό της ημέρας, ενεργοποιείται μια χαρούμενη βροχή από πολύχρωμο κομφετί.</li>
+              </ul>
+
+              <h3>Κεντρική Επικεφαλίδα Ταμπλό</h3>
+              <p>Στην κορυφή του κεντρικού ταμπλό μπορείτε να ενεργοποιήσετε δυναμικές επικεφαλίδες που προσαρμόζονται στην εποχή και τις συνθήκες:</p>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Εποχιακή Εικόνα Εβδομάδας</b>
+                  <span>52 επιλεγμένες, υψηλής ανάλυσης εποχικές φωτογραφίες τοπίων που εναλλάσσονται αυτόματα κάθε εβδομάδα του έτους.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Ζωντανή Κίνηση Καιρού</b>
+                  <span>Ζωντανά εφέ κίνησης (βροχή, χιόνι, ηλιοφάνεια, καταιγίδα, συννεφιά) που αντικατοπτρίζουν σε πραγματικό χρόνο τον καιρό της τοποθεσίας σας.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Εικόνα Αγίου ως Επικεφαλίδα</b>
+                  <span>Επιβλητική προβολή της ορθόδοξης αγιογραφίας του Αγίου της ημέρας στην κορυφή του ταμπλό (διαθέσιμη επίσης ως κάρτα ή στο Αγιολόγιο).</span>
+                </div>
+                <div class="feature-card">
+                  <b>Λιτή Προβολή</b>
+                  <span>Καθαρή, λιτή εμφάνιση χωρίς πρόσθετη επικεφαλίδα για μέγιστη εξοικονόμηση χώρου στην οθόνη.</span>
+                </div>
+              </div>
+
+              <h3>Χρονολόγιο Εβδομάδας</h3>
+              <p>Ένα οριζόντιο ημερολόγιο 7 ημερών που σας επιτρέπει να πλοηγηθείτε γρήγορα μπρος-πίσω στον χρόνο. Μπορείτε να επιλέξετε αν θα εμφανίζεται στην <strong>Κορυφή</strong> της οθόνης, στην <strong>Κάτω μπάρα</strong>, ή αν θα παραμένει <strong>Κρυφό</strong>.</p>
+
+              <h3>Προσαρμογή Διάταξης Καρτών</h3>
+              <p>Κάθε χρήστης έχει διαφορετικές προτεραιότητες. Στο «Σήμερα» μπορείτε να φέρετε την αρχική οθόνη ακριβώς στα μέτρα σας:</p>
+              <ul class="manual-list">
+                <li><strong>Ενεργοποίηση / Απενεργοποίηση:</strong> Κρύψτε τις ενότητες που δεν σας ενδιαφέρουν.</li>
+                <li><strong>Αλλαγή Σειράς:</strong> Μετακινήστε κάρτες επάνω ή κάτω ώστε τα αγαπημένα σας στοιχεία να βρίσκονται ψηλά.</li>
+                <li><strong>Καρφίτσωμα:</strong> Κρατήστε σημαντικές κάρτες σταθερές στην κορυφή.</li>
+                <li><strong>Επιλογή Στυλ ανά Κάρτα:</strong> Επιλέξτε ανεξάρτητο στυλ εμφάνισης για κάθε στοιχείο του ταμπλό:
+                  <ul style="margin-top: 0.35rem; padding-left: 1.25rem;">
+                    <li><em>Καιρός (6 Στυλ &amp; 3 Λειτουργίες Εμφάνισης):</em> Καμπύλη Θερμοκρασίας (ομαλό γράφημα), Χρονολόγιο 4 Τετάρτων (ανά 6ωρο), Αναλυτικός Μετεωρολογικός Πίνακας (πλέγμα 2x2), Συμπαγής Μπάρα Καιρού, Ραβδόγραμμα Καιρού, <strong>Ατμοσφαιρικός Καιρός</strong> (ηρωική προβολή με ζωντανά καιρικά εφέ). Επιλέξτε επίσης λειτουργία χρωματισμού (<em>Ρεαλιστική</em>, <em>Συγχρονισμός Θέματος</em>, <em>Προσαρμοστική Διάθεση</em>) και σύστημα μονάδων (<strong>Μετρικό</strong> ή <strong>Αυτοκρατορικό</strong>).</li>
+                    <li><em>Ήλιος &amp; Σελήνη (6 Στυλ):</em> Πλήρες Αστρονομικό Ταμπλό, Ουράνια Τόξα Ήλιου &amp; Σελήνης, Χρονογραμμή Ημέρας/Νύχτας, Κομψή Σύνοψη Σελήνης, Τροχιά Ήλιου &amp; Σελήνη, <strong>Ηλιακό Ρολόι 24ώρου</strong>.</li>
+                    <li><em>Χρονική Επισκόπηση (5 Στυλ):</em> Τριπλή Πρόοδος Μήνα/Εποχής/Έτους, Πλήρες Ταμπλό μετρικών, Εστίαση στην Εποχή, Διπλά Τόξα Εποχής &amp; Έτους, <strong>Ομόκεντροι Δακτύλιοι</strong>.</li>
+                    <li><em>Παλαιό Ημερολόγιο (6 Στυλ):</em> Πλήρης παραμετροποίηση στυλ για την κάρτα του Ιουλιανού ημερολογίου.</li>
+                    <li><em>Εικόνα Αγίου (4 Επιλογές Προβολής):</em> Σε αυτόνομη κάρτα, ως επιβλητική Επικεφαλίδα στην κορυφή, αποκλειστικά στο Αγιολόγιο, ή πλήρης απόκρυψη.</li>
+                  </ul>
+                </li>
+              </ul>
+
+              <h3>Κεντρικό Μενού &amp; Ατμοσφαιρικός Φωτισμός</h3>
+              <p>Το κεντρικό συρτάρι επιλογών της εφαρμογής προσφέρει πλήρη ελευθερία παραμετροποίησης τόσο στη διάταξη όσο και στην οπτική ατμόσφαιρα:</p>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Μοντέρνα Ασύμμετρη Διάταξη</b>
+                  <span>Σύγχρονη σχεδίαση με κάρτες διαφορετικών αναλογιών για άψογη αισθητική.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Κλασικό Πλέγμα</b>
+                  <span>Ισομεγέθη τετράγωνα πλακίδια για γρήγορο οπτικό εντοπισμό και άμεση πρόσβαση.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Αναλυτική Λίστα</b>
+                  <span>Κάθετη διάταξη πλήρους πλάτους με επεξηγηματικά κείμενα για εύκολη χρήση με το ένα χέρι.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Ομαδοποιημένες Κάρτες</b>
+                  <span>Ταξινόμηση ανά θεματική ενότητα (Εκκλησιαστικά, Κοινωνικά, Εργαλεία).</span>
+                </div>
+              </div>
+              <ul class="manual-list" style="margin-top: 1rem;">
+                <li><strong>Αναδιάταξη &amp; Μέγεθος Στοιχείων:</strong> Σύρετε τα πλακίδια για να αλλάξετε τη σειρά τους και ορίστε το πλάτος τους (1 στήλη ή πλήρες πλάτος 2 στηλών).</li>
+                <li><strong>Ατμοσφαιρικός Φωτισμός:</strong> Επιλέξτε ανάμεσα σε φωτισμό <em>Βάσει Θέματος</em> (διακριτικός φωτισμός στο χρώμα της εφαρμογής) ή <em>Βάσει Κατηγορίας</em> (δυναμικός χρωματικός φωτισμός που αντανακλά τη φύση της κάθε λειτουργίας: Χρυσό για Ορθοδοξία, Πράσινο για Επαφές, Κυανό/Μπλε για Αστρονομία &amp; Εργαλεία).</li>
+              </ul>
+
+              <h3>Υποστήριξη Μεγάλων Οθονών &amp; Τάμπλετ</h3>
+              <p>Το «Σήμερα» αξιοποιεί πλήρως τις δυνατότητες του σύγχρονου Android για συσκευές με μεγάλες οθόνες, αναδιπλούμενα κινητά και τάμπλετ:</p>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Διάταξη Δύο Στηλών</b>
+                  <span>Σε οριζόντια προβολή ή σε οθόνες τάμπλετ, το ταμπλό οργανώνεται αυτόματα σε εργονομική διπλή στήλη χωρίς τέντωμα των καρτών.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Σταθερό Πλευρικό Πλαίσιο</b>
+                  <span>Η εικόνα του Αγίου της ημέρας ή το εποχικό εικαστικό εβδομάδας φιλοξενείται σε ειδικό σταθερό πλευρικό πλαίσιο.</span>
+                </div>
+              </div>
+
+              <div class="callout tip">
+                <div class="callout-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                </div>
+                <div>
+                  <strong>Συμβουλή:</strong> Πατήστε το εικονίδιο <em>«Προσαρμογή»</em> στην κάτω δεξιά γωνία ή μεταβείτε στις <em>Ρυθμίσεις &rarr; Προσαρμογή διάταξης</em> για να δοκιμάσετε όλους τους συνδυασμούς με ζωντανή προεπισκόπηση!
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Contacts & Wishes -->
+          <section class="manual-section" id="contacts">
+            <div class="section-header">
+              <div class="section-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h2>4. Επαφές, Εορτές &amp; Ευχές</h2>
+            </div>
+            <div class="section-body">
+              <p>Η καρτέλα <strong>«Επαφές»</strong> συνδέει τον τηλεφωνικό σας κατάλογο με το ελληνικό εορτολόγιο, αναγνωρίζοντας αυτόματα ονόματα, υποκοριστικά και γενέθλια.</p>
+
+              <h3>Αυτόματος Εντοπισμός &amp; Φίλτρα</h3>
+              <p>Η εφαρμογή περιλαμβάνει ευφυή μηχανή αντιστοίχισης που αναγνωρίζει ελληνικά ονόματα, ανορθόγραφα ονόματα ή ονόματα με λατινικούς χαρακτήρες (π.χ. «Γιώργος», «Γιώργης», «Γιωργάκης»). Μπορείτε να φιλτράρετε ανά πάσα στιγμή:</p>
+              <ul class="manual-list">
+                <li><strong>Ονομαστικές Εορτές:</strong> Επαφές που γιορτάζουν σήμερα.</li>
+                <li><strong>Γενέθλια:</strong> Επαφές με γενέθλια σήμερα (ή επερχόμενα).</li>
+                <li><strong>Επέτειοι:</strong> Προσωπικές επέτειοι που έχετε ορίσει.</li>
+                <li><strong>Μορφή Ονόματος &amp; Φίλτρα Λογαριασμών:</strong> Επιλογή προβολής ως «Όνομα Επώνυμο» ή «Επώνυμο Όνομα», καθώς και δυνατότητα φιλτραρίσματος συγκεκριμένων λογαριασμών επαφών (π.χ. μόνο λογαριασμό Google, μόνο τοπικές επαφές SIM).</li>
+                <li><strong>Αστρονομικό Ζώδιο στα Γενέθλια:</strong> Αυτόματη επισήμανση του αντίστοιχου ζωδίου δίπλα σε κάθε επαφή που έχει γενέθλια.</li>
+                <li><strong>Υποκοριστικά &amp; Λατινικοί Χαρακτήρες:</strong> Πλήρης αναγνώριση υποκοριστικών, παρατσουκλιών και ονομάτων γραμμένων με λατινικούς χαρακτήρες.</li>
+              </ul>
+
+              <h3>Άμεση Επικοινωνία με 1 Πάτημα</h3>
+              <p>Δίπλα σε κάθε εορτάζουσα επαφή εμφανίζονται κουμπιά ταχείας ενέργειας για:</p>
+              <ul class="manual-list">
+                <li><strong>Τηλεφωνική Κλήση:</strong> Απευθείας έναρξη κλήσης.</li>
+                <li><strong>SMS:</strong> Άνοιγμα εφαρμογής μηνυμάτων.</li>
+                <li><strong>Viber / Telegram / WhatsApp:</strong> Άμεση μετάβαση στη συνομιλία της επαφής.</li>
+              </ul>
+
+              <h3>Εξειδικευμένη Καρτέλα Επαφής &amp; Εξατομικευμένες Ειδοποιήσεις</h3>
+              <p>Πατώντας πάνω σε οποιαδήποτε επαφή, ανοίγει μια αναλυτική καρτέλα προφίλ:</p>
+              <ul class="manual-list">
+                <li><strong>Προσωπικό Χρονολόγιο Συμβάντων:</strong> Επισκόπηση ονομαστικής εορτής, αντίστροφη μέτρηση ημερών μέχρι τα επόμενα γενέθλια, προσωπικές επέτειοι και ιδιωτικές σημειώσεις.</li>
+                <li><strong>Εξατομικευμένες Ειδοποιήσεις:</strong> Δυνατότητα ρύθμισης ή σίγασης των ειδοποιήσεων για το συγκεκριμένο άτομο (π.χ. απενεργοποίηση για έναν συνάδελφο χωρίς να επηρεάζονται οι υπόλοιπες επαφές).</li>
+                <li><strong>Πλήρες Κέντρο Επικοινωνίας:</strong> Μεγάλα κουμπιά άμεσης κλήσης, SMS, WhatsApp, Viber και Telegram συγκεντρωμένα σε ένα σημείο.</li>
+              </ul>
+
+              <h3>Έτοιμες Ευχές, Κλητική Πτώση &amp; Σχεδιαστής Καρτών</h3>
+              <p>Το «Σήμερα» προσφέρει μια ολοκληρωμένη σουίτα δημιουργίας και αποστολής ευχών:</p>
+              <ul class="manual-list">
+                <li><strong>Αυτόματη Κλητική Πτώση:</strong> Ενσωματωμένος αλγόριθμος γραμματικής κλίσης και λεξικό ονομάτων που τοποθετεί αυτόματα το όνομα στην ορθή κλητική (π.χ. <em>«Χρόνια πολλά, Γιώργο!»</em>, <em>«Κωνσταντίνε»</em>, <em>«Νικόλα»</em>, <em>«Δημήτρη»</em>, <em>«Αλεξάνδρα»</em>).</li>
+                <li><strong>Κατηγορίες Ύφους:</strong> Επιλογή ανάμεσα σε ύφος Φιλικό, Επίσημο, Χιουμοριστικό, Αγάπης, ή Σύντομο.</li>
+                <li><strong>Σχεδιαστής Κάρτας Ευχών:</strong> Μετατρέψτε κάθε ευχή σε εικόνα με καλλιτεχνικές γραμματοσειρές, θεματικά φόντα, διακοσμητικά αυτοκόλλητα και εξαγωγή σε τετράγωνη (1:1) ή κατακόρυφη μορφή ιστορίας (9:16) υψηλής ανάλυσης.</li>
+                <li><strong>Ομαδικές Ευχές &amp; Παρακολούθηση Απεσταλμένων:</strong> Επιλέξτε πολλές εορτάζουσες επαφές και το κανάλι αποστολής (SMS, WhatsApp, Viber, Telegram) για διαδοχική αποστολή εξατομικευμένων ευχών στην ορθή κλητική. Όσες επαφές έχετε ήδη ευχηθεί ομαδοποιούνται με ειδική σήμανση ώστε να αποφεύγετε διπλές ευχές, ενώ οι επαφές σε σίγαση συγκεντρώνονται σε συμπτυσσόμενη ενότητα στο κάτω μέρος της καρτέλας Επαφών.</li>
+              </ul>
+
+              <h3>Επαφές με Πολλαπλές Εορτές &amp; Χωρίς Εορτή</h3>
+              <p>Μέσα από το μενού επιλογών στην καρτέλα των Επαφών, έχετε πρόσβαση σε εξειδικευμένα εργαλεία διαχείρισης:</p>
+              <ul class="manual-list">
+                <li><strong>Με πολλές ημερομηνίες εορτής:</strong> Πολλά διαδεδομένα ονόματα συνδέονται με περισσότερους από έναν Αγίους (π.χ. <em>Μαρία: 15 Αυγούστου, 21 Νοεμβρίου ή Ζωοδόχου Πηγής; Ιωάννης: 7 Ιανουαρίου, 29 Αυγούστου ή 8 Μαΐου;</em>). Εδώ μπορείτε να επιλέξετε για κάθε φίλο σας ποια συγκεκριμένη ημέρα γιορτάζει, ώστε να μην λαμβάνετε περιττές ειδοποιήσεις στις υπόλοιπες ημερομηνίες.</li>
+                <li><strong>Χωρίς ημερομηνία εορτής:</strong> Για επαφές με ξενικά, σπάνια ή μη καταχωρημένα ονόματα, μπορείτε να αντιστοιχίσετε χειροκίνητα μια ημερομηνία εορτής ή να ορίσετε μια προσωπική επέτειο.</li>
+                <li><strong>Διαχειριστής Προσαρμοσμένης Βάσης Εορτολογίου:</strong> Πλήρης ενσωματωμένη δυνατότητα προσθήκης σπάνιων ή ξενικών ονομάτων στο εορτολόγιο της συσκευής σας, με ορισμό σταθερής ημερομηνίας ή σύνδεση με κινητή εορτή (αυτόματος υπολογισμός ημερών πριν ή μετά το Πάσχα), καθώς και επεξεργασία ή διαγραφή καταχωρίσεων.</li>
+                <li><strong>Επαφές Εφαρμογής &amp; Προσαρμοσμένη Φωτογραφία:</strong> Δυνατότητα απευθείας αποθήκευσης και διαχείρισης επαφών στην τοπική βάση της εφαρμογής (ανεξάρτητα από τον τηλεφωνικό κατάλογο του κινητού), με ορισμό ονομαστικής εορτής, γενεθλίων και επιλογή ή αφαίρεση προσαρμοσμένης φωτογραφίας επαφής από τη συλλογή εικόνων.</li>
+              </ul>
+
+              <h3>Ανταπόδοση Ευχών &amp; Μηνιαία Στατιστικά</h3>
+              <p>Ένα πρωτοποριακό εργαλείο κοινωνικής ανταπόδοσης και οργάνωσης:</p>
+              <ul class="manual-list">
+                <li><strong>Οδηγός Ανταπόδοσης 3 Βημάτων:</strong> Επιλέξτε τη γιορτή σας, σημειώστε ποιοι φίλοι σας ευχήθηκαν (και με ποιο μέσο), και η εφαρμογή προγραμματίζει αυτόματες υπενθυμίσεις στο ημερολόγιο όταν γιορτάζουν εκείνοι.</li>
+                <li><strong>Μηνιαίο Διαδραστικό Γράφημα:</strong> Οπτικοποίηση των κοινωνικών σας γεγονότων και ευχών ανά μήνα καθ' όλη τη διάρκεια του έτους, με αναλυτικό φύλλο λεπτομερειών.</li>
+              </ul>
+
+              <h3>Αυτόματος Συγχρονισμός Επαφών σε Πραγματικό Χρόνο</h3>
+              <p>Η εφαρμογή παρακολουθεί συνεχώς τον τηλεφωνικό κατάλογο της συσκευής σας. Εάν προσθέσετε, τροποποιήσετε ή διαγράψετε κάποια επαφή σε άλλη εφαρμογή (π.χ. Επαφές Google, WhatsApp, Τηλέφωνο), το «Σήμερα» αντιλαμβάνεται ακαριαία την αλλαγή, ενημερώνει αυτόματα τις καρτέλες του και ανανεώνει άμεσα όλα τα widgets της αρχικής οθόνης!</p>
+            </div>
+          </section>
+
+          <!-- 5. Calendar -->
+          <section class="manual-section" id="calendar">
+            <div class="section-header">
+              <div class="section-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <h2>5. Ημερολόγιο Συσκευής &amp; Συμβάντα</h2>
+            </div>
+            <div class="section-body">
+              <p>Όταν ενεργοποιήσετε το πρόσθετο <strong>«Ημερολόγιο Συσκευής»</strong>, προστίθεται μια 3η κεντρική καρτέλα που συγχρονίζεται πλήρως με τα ημερολόγια της συσκευής σας (Google Calendar, Microsoft Outlook κ.λπ.).</p>
+
+              <h3>Προβολές Ημερολογίου</h3>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Πρόγραμμα</b>
+                  <span>Συνεχής ροή όλων των προγραμματισμένων συμβάντων ανά ημέρα.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Ημέρα</b>
+                  <span>Ωριαίο χρονοδιάγραμμα της επιλεγμένης ημέρας.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Εβδομάδα</b>
+                  <span>Πλήρης εβδομαδιαία επισκόπηση των συναντήσεων και υποχρεώσεών σας.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Μήνας</b>
+                  <span>Κλασικό πλέγμα μηνός με έγχρωμες κουκκίδες συμβάντων και αργιών.</span>
+                </div>
+              </div>
+
+              <p>Μπορείτε να προσθέσετε νέα συμβάντα απευθείας από την εφαρμογή, να αναζητήσετε παλαιότερα γεγονότα και να φιλτράρετε ανά επιμέρους ημερολόγιο.</p>
+
+              <h3>Ειδικά Ημερολόγια &amp; Συγχρονισμός Google Calendar</h3>
+              <p>Μέσω του <strong>Διαχειριστή Ειδικών Ημερολογίων</strong>, μπορείτε να εξάγετε αυτόνομα, συγχρονιζόμενα ημερολόγια απευθείας στον Google λογαριασμό σας ή στο τοπικό ημερολόγιο της συσκευής:</p>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Ονομαστικές Εορτές Επαφών</b>
+                  <span>Δημιουργεί αυτόματα ολοήμερα ημερολογιακά συμβάντα για τις γιορτές των φίλων σας.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Πλήρες Εορτολόγιο Ονομάτων</b>
+                  <span>Όλα τα ονόματα που γιορτάζουν κάθε μέρα (σταθερές και κινητές εορτές).</span>
+                </div>
+                <div class="feature-card">
+                  <b>Αγιολόγιο &amp; Επίσημες Αργίες</b>
+                  <span>Καθημερινές μνήμες Αγίων και επίσημες αργίες Ελλάδας και Κύπρου.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Επιμελημένα Αθλητικά Ημερολόγια</b>
+                  <span>Συνδρομή με ένα κλικ σε προγράμματα αγώνων (Εθνική Ελλάδος, Ολυμπιακός, Παναθηναϊκός, ΠΑΟΚ, ΑΕΚ, Άρης, ΟΦΗ κ.ά.).</span>
+                </div>
+              </div>
+
+              <h3>Αυτόματος Συγχρονισμός Συμβάντων Ημερολογίου</h3>
+              <p>Αντίστοιχα με τις επαφές, η εφαρμογή παρακολουθεί σε πραγματικό χρόνο τις αλλαγές στο ημερολόγιο της συσκευής. Κάθε νέο ραντεβού ή ακύρωση ενημερώνεται άμεσα στην εφαρμογή και στα widgets χωρίς καμία ανάγκη χειροκίνητης ανανέωσης.</p>
+            </div>
+          </section>
+
+          <!-- 6. Orthodoxy -->
+          <section class="manual-section" id="orthodoxy">
+            <div class="section-header">
+              <div class="section-icon purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg>
+              </div>
+              <h2>6. Ορθοδοξία &amp; Πίστη</h2>
+            </div>
+            <div class="section-body">
+              <p>Το «Σήμερα» περιλαμβάνει την πληρέστερη ψηφιακή εγκυκλοπαίδεια για την Ορθόδοξη παράδοση, με πλήρη κάλυψη όλων των ημερών του εκκλησιαστικού έτους.</p>
+
+              <h3>Εορτολόγιο &amp; Αγιολόγιο</h3>
+              <ul class="manual-list">
+                <li><strong>Αναζήτηση Ονομάτων:</strong> Εύρεση οποιουδήποτε ονόματος (σταθερές και κινητές εορτές), με υποστήριξη ανορθογραφίας και φωνητικής αναζήτησης.</li>
+                <li><strong>Ιστορικό Πρόσφατων Αναζητήσεων:</strong> Αυτόματη αποθήκευση πρόσφατων όρων αναζήτησης για άμεση επανάληψη με ένα πάτημα (κουμπιά άμεσης επιλογής).</li>
+                <li><strong>Συναξάρι &amp; Βίοι Αγίων:</strong> Αναλυτικοί βίοι, ιστορικά στοιχεία και διδαχές για κάθε Άγιο της ημέρας.</li>
+                <li><strong>Απολυτίκια, Κοντάκια &amp; Ύμνοι:</strong> Εκκλησιαστικοί ύμνοι της ημέρας.</li>
+                <li><strong>Φωνητική Ανάγνωση Συναξαριού &amp; Ύμνων:</strong> Ενσωματωμένη φωνητική απαγγελία στα ελληνικά με διαδραστικό κουμπί ήχου. Προσφέρει αυτόνομη ακρόαση για τον Βίο του Αγίου, τις πληροφορίες για τα Ιερά Λείψανα, καθώς και για καθένα από τα Απολυτίκια, Κοντάκια και Μεγαλυνάρια, με πλήρη έλεγχο έναρξης, παύσης και διακοπής.</li>
+                <li><strong>Εικόνες Αγίων &amp; Μεγέθυνση:</strong> Υψηλής πιστότητας ορθόδοξες αγιογραφίες (διαθέσιμες εκτός σύνδεσης) με διαδραστική προβολή πλήρους οθόνης που υποστηρίζει διπλό πάτημα και χειρονομίες μεγέθυνσης και σμίκρυνσης για άνετη παρατήρηση των αγιογραφικών λεπτομερειών.</li>
+                <li><strong>Μηνιαίο Πλέγμα Αγιολογίου &amp; Φίλτρα Εορτών:</strong> Σε οριζόντια προβολή ή σε τάμπλετ και αναδιπλούμενες συσκευές, το Αγιολόγιο μετατρέπεται αυτόματα σε πλήρες ημερολογιακό πλέγμα 7 ημερών (Δευτέρα έως Κυριακή) με τις μνήμες των Αγίων ανά ημέρα. Επιπλέον, η οθόνη αναζήτησης Αγιολογίου παρέχει άμεσα φίλτρα για Σταθερές και Κινητές εορτές.</li>
+              </ul>
+
+              <h3>Ετυμολογία, Προέλευση &amp; Ταυτότητα Ονομάτων</h3>
+              <p>Πατώντας πάνω σε οποιοδήποτε όνομα, ανοίγει μια ολοκληρωμένη εγκυκλοπαιδική καρτέλα:</p>
+              <ul class="manual-list">
+                <li><strong>Γλωσσική Προέλευση &amp; Ετυμολογία:</strong> Αναλυτική σημασία της ρίζας του ονόματος (Ελληνική, Εβραϊκή, Λατινική κ.λπ., π.χ. <em>«Γεώργιος = γη + έργον (γεωργός)»</em>, <em>«Ειρήνη = ειρήνη, γαλήνη»</em>).</li>
+                <li><strong>Παραλλαγές &amp; Υποκοριστικά:</strong> Όλα τα συνδεδεμένα ανδρικά και γυναικεία ονόματα και υποκοριστικά.</li>
+                <li><strong>Συσχετισμένοι Άγιοι:</strong> Πλήρης κατάλογος όλων των διαφορετικών Αγίων που φέρουν το ίδιο όνομα και τιμώνται σε άλλες ημερομηνίες του εκκλησιαστικού έτους.</li>
+              </ul>
+
+              <h3>Ήχος της Εβδομάδας &amp; Εωθινά Ευαγγέλια</h3>
+              <ul class="manual-list">
+                <li><strong>Ήχος της Εβδομάδας:</strong> Αυτόματος υπολογισμός του τρέχοντος λειτουργικού Ήχου σύμφωνα με την Ορθόδοξη <strong>Οκτώηχο</strong> (Ήχος Α', Β', Γ', Δ', Πλάγιος Α', Πλάγιος Β', Βαρύς, Πλάγιος Δ').</li>
+                <li><strong>Εωθινό Ευαγγέλιο:</strong> Ακριβής εντοπισμός του αναστάσιμου Εωθινού Ευαγγελίου των Κυριακών (κύκλος των 11 Εωθινών του Όρθρου).</li>
+              </ul>
+
+              <h3>Λειτουργικά Αναγνώσματα (Απόστολος &amp; Ευαγγέλιο)</h3>
+              <p>Τα επίσημα καθημερινά αναγνώσματα της Εκκλησίας σύμφωνα με το Τυπικό, συνοδευόμενα από τη δημοφιλή και έγκριτη <strong>νεοελληνική μετάφραση του Ιωάννη Κολιτσάρα</strong>, με δυνατότητα εναλλαγής μεταξύ πρωτότυπου και μετάφρασης, καθώς και ανεξάρτητη ρύθμιση μεγέθους γραμματοσειράς.</p>
+              <p>Μέσω ειδικού παραθύρου πληροφόρησης, παρέχονται επεξηγήσεις για τον υπολογιστικό αλγόριθμο και παραπομπές στα επίσημα <strong>Δίπτυχα της Εκκλησίας της Ελλάδος</strong> και τις εκδόσεις της <strong>Αποστολικής Διακονίας</strong> για πλήρη λειτουργική ακρίβεια.</p>
+
+              <h3>Νηστειοδρόμιο &amp; Νηστίσιμες Συνταγές</h3>
+              <p>Καθημερινή ένδειξη των κανόνων νηστείας με διακριτά σύμβολα, συνοδευόμενη από προαιρετικό πακέτο <strong>Νηστίσιμων Συνταγών</strong> απευθείας μέσα στις λεπτομέρειες κάθε ημέρας νηστείας:</p>
+              <ul class="manual-list">
+                <li><strong>Αλάδωτο / Αυστηρή Νηστεία:</strong> Αποχή από λάδι και οίνο.</li>
+                <li><strong>Κατάλυση Ελαίου &amp; Οίνου:</strong> Επιτρέπεται λάδι και κρασί.</li>
+                <li><strong>Κατάλυση Ιχθύος:</strong> Επιτρέπεται ψάρι.</li>
+                <li><strong>Τυροφαγία:</strong> Επιτρέπονται γαλακτοκομικά και αυγά.</li>
+                <li><strong>Κατάλυση Πάντων:</strong> Καμία νηστεία.</li>
+              </ul>
+
+              <h3>Παλαιό (Ιουλιανό) Ημερολόγιο</h3>
+              <p>Αυτόνομη ενσωματωμένη λειτουργία για όσους ακολουθούν ή παρακολουθούν το <strong>Παλαιό (Ιουλιανό) Ημερολόγιο</strong> (-13 ημέρες), με 6 ανεξάρτητα στυλ κάρτας στο ταμπλό, διασύνδεση με Συναξάρι, Αναγνώσματα και Επαφές, αυτόνομο Widget αρχικής οθόνης και ξεχωριστούς διακόπτες ειδοποιήσεων.</p>
+
+              <h3>Πασχάλιον &amp; Βυζαντινοί Αστρονομικοί Κύκλοι</h3>
+              <p>Αυτόματος υπολογισμός της ακριβούς ημερομηνίας του Ορθόδοξου (Νέο &amp; Παλαιό ημερολόγιο) και του Καθολικού Πάσχα για οποιοδήποτε έτος από το 1950 έως το 2099. Περιλαμβάνει πλήρη πίνακα όλων των κινητών εορτών που συνδέονται με αυτό (Τριώδιο, Κυριακή της Τυρινής, Καθαρά Δευτέρα, Σάββατο Λαζάρου, Κυριακή των Βαΐων, Ανάληψη, Πεντηκοστή, Αγίων Πάντων).</p>
+              <ul class="manual-list">
+                <li><strong>Ημέρες Κρεοφαγίας &amp; Νηστεία Αποστόλων:</strong> Αυτόματος υπολογισμός των ημερών <em>Κρεοφαγίας</em> (από τα Χριστούγεννα έως την Κυριακή της Απόκρεω) και της ακριβούς διάρκειας της <em>Νηστείας των Αγίων Αποστόλων</em>.</li>
+                <li><strong>Βυζαντινοί Αστρονομικοί Δείκτες:</strong> 
+                  <em>Κύκλος Ηλίου</em> (28ετής ηλιακός κύκλος), 
+                  <em>Κύκλος Σελήνης / Χρυσούς Αριθμός</em> (19ετής Μετωνικός σεληνιακός κύκλος), 
+                  <em>Σελήνης Θεμέλιον</em>, 
+                  <em>Ινδικτιών</em> (15ετής ινδικτιώνας), και 
+                  <em>Έτος από Κτίσεως Κόσμου</em> κατά τη Βυζαντινή χρονολόγηση (τρέχον έτος + 5508 έτη).
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 7. Utilities -->
+          <section class="manual-section" id="utilities">
+            <div class="section-header">
+              <div class="section-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <h2>7. Εργαλεία &amp; Εγκυκλοπαίδεια</h2>
+            </div>
+            <div class="section-body">
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Επίσημες Αργίες, Τριήμερα &amp; Προσαρμοσμένες Αργίες</b>
+                  <span>Πλήρης κατάλογος εθνικών και θρησκευτικών αργιών Ελλάδας &amp; Κύπρου, ανιχνευτής τριημέρων/τετραημέρων, καθώς και προσθήκη δικών σας αργιών για τοπικούς πολιούχους Αγίους ή προσωπικές άδειες.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Σαν Σήμερα</b>
+                  <span>Τα σημαντικότερα ιστορικά γεγονότα, γεννήσεις και θάνατοι σπουδαίων μορφών στην Ελλάδα και τον κόσμο.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Παγκόσμιες Ημέρες &amp; 21 Θεματικές Εκπλήξεις</b>
+                  <span>Όλες οι διεθνείς ημέρες με <strong>21 διαδραστικά κινούμενα γραφικά</strong> (Μέλισσα 🐝, Γατάκι 🐱, Γη 🌍, Φύση 🍃, Μουσική 🎵, Βιβλίο 📚, Σταθερά π, Διάστημα 🚀, Star Wars ⚔️, Σκυλάκι 🐶, Καφές/Τσάι ☕, Ειρήνη 🕊️, Ευτυχία 😊, Τέχνη 🎨, Λουλούδι 🌸, Ποδόσφαιρο ⚽, Μπάσκετ 🏀, Παιδί 🧒, Τηλεόραση 📺 με ρετρό παράσιτα &amp; διόρθωση σήματος στο πάτημα) και παράθυρο δοκιμής.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Υπολογιστής Ημερών &amp; Ηλικίας</b>
+                  <span>Ακριβής απόσταση μεταξύ δύο ημερομηνιών, υπολογισμός καθαρών εργάσιμων ημερών (χωρίς Σαββατοκύριακα &amp; αργίες Ελλάδας/Κύπρου), πρόσθεση ή αφαίρεση ημερολογιακών/εργάσιμων ημερών, καθώς και ακριβής ηλικία με ημέρα γέννησης, φάση σελήνης γέννησης και ορόσημα ζωής (10.000+ ημέρες).</span>
+                </div>
+                <div class="feature-card">
+                  <b>Αυτόνομη Αναζήτηση Ιστορίας &amp; Ημερών</b>
+                  <span>Εξειδικευμένη μηχανή αναζήτησης με ορθή ελληνική αλφαβητική σειρά για άμεσο εντοπισμό ιστορικών γεγονότων και επετείων.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Αποφθέγματα Ημέρας</b>
+                  <span>Πάνω από 600 σοφά λόγια φιλοσόφων, λογοτεχνών και Αγίων Γερόντων, με εξαγωγή σε κάρτα εικόνας.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Ήλιος &amp; Σελήνη</b>
+                  <span>Ακριβείς ώρες Ανατολής/Δύσης, λυκαυγές, χρυσή ώρα, φάσεις σελήνης, ηλικία φεγγαριού και ζώδια.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Τηλέφωνα Ανάγκης σε 8 Κατηγορίες</b>
+                  <span>Πλήρης κατάλογος διαθέσιμος 100% εκτός σύνδεσης, χωρισμένος σε 8 διακριτές κατηγορίες: Έκτακτη Ανάγκη (112, 100, 166, 199, 108), Υγεία (δηλητηριάσεις), Δημόσιες Υπηρεσίες, Μεταφορές, Κοινωνική Υποστήριξη (10306, 1056), Τηλεπικοινωνίες &amp; Πληροφορίες, με οριζόντια κουμπιά κατηγοριών και αυτόματη κλήση.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Χρονική Επισκόπηση, Εποχές &amp; Θερινή Ώρα</b>
+                  <span>Αριθμός ημέρας (π.χ. 302/365), εβδομάδα έτους, επιλογή <strong>Αστρονομικών ή Μετεωρολογικών Εποχών</strong> στις ρυθμίσεις, ατμοσφαιρικά εφέ σε Ισημερίες/Ηλιοστάσια, πλήρης ανάλυση θερινής ώρας και 5 στυλ δεικτών.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Καιρός, Μονάδες &amp; Προσομοίωση</b>
+                  <span>Ωριαία πρόγνωση υετού και θερμοκρασίας, άνεμος Μποφόρ (0–12), Δείκτης UV, εναλλαγή <strong>Μετρικού</strong> (°C, km/h, mm, hPa) ή <strong>Αυτοκρατορικού</strong> (°F, mph, in, inHg) συστήματος μονάδων, επιλογή μοντέλου (ECMWF IFS, DWD ICON, Météo-France, NOAA GFS ή Αυτόματο), και δοκιμή 17 καιρικών φαινομένων.</span>
+                </div>
+              </div>
+
+              <h3 style="margin-top: 2rem;">Ήλιος, Σελήνη &amp; Αστρονομικά Δεδομένα σε Βάθος</h3>
+              <p>Το πρόσθετο <strong>Ήλιος &amp; Σελήνη</strong> ενσωματώνει προηγμένους επιστημονικούς αλγορίθμους αστρονομικών υπολογισμών, παρέχοντας δεδομένα υψηλής ακρίβειας χωρίς καμία ανάγκη σύνδεσης στο διαδίκτυο:</p>
+              
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>3 Επίπεδα Λυκαυγούς / Λυκόφωτος</b>
+                  <span>Υπολογισμός <em>Πολιτικού</em> (ήλιος έως -6°), <em>Ναυτικού</em> (-6° έως -12°) και <em>Αστρονομικού</em> (-12° έως -18° για πλήρες σκοτάδι και αστροπαρατήρηση) λυκαυγούς και λυκόφωτος.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Χρυσή &amp; Μπλε Ώρα</b>
+                  <span>Ακριβή χρονικά παράθυρα Χρυσής Ώρας (ζεστό φυσικό φως) και Μπλε Ώρας (βαθύ μπλε ουρανός) κατά την ανατολή και τη δύση, ιδανικά για φωτογράφους.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Ηλιακή Μεσημβρία &amp; Γράφημα Ύψους</b>
+                  <span>Ακριβής ώρα που ο Ήλιος φτάνει στο ζενίθ, διάρκεια ημέρας/νύχτας, ημερήσια μεταβολή και διαδραστικό γράφημα υψομέτρου στον ουράνιο θόλο.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Φάσεις &amp; Φωτεινότητα Σελήνης</b>
+                  <span>Ποσοστό φωτισμού δίσκου με οπτική προσομοίωση της πραγματικής όψης και ένδειξη εάν πρόκειται για Υπερπανσέληνο.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Μηνιαίο Σεληνιακό Ημερολόγιο</b>
+                  <span>Διαδραστικό μηνιαίο ημερολόγιο που ανοίγει από το κάτω μέρος και παρουσιάζει ολόκληρο τον μήνα με τη φάση και το ποσοστό φωτισμού της σελήνης για κάθε ημέρα.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Ηλικία Σελήνης &amp; Επόμενες Φάσεις</b>
+                  <span>Ηλικία του φεγγαριού σε ημέρες (σεληνιακός μήνας 29.5 ημερών), κλίση τροχιάς και ακριβής χρόνος για την επόμενη Νέα Σελήνη, Πρώτο Τέταρτο, Πανσέληνο &amp; Τελευταίο Τέταρτο.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Απόσταση &amp; Ζώδια Σελήνης / Ήλιου</b>
+                  <span>Απόσταση Γης - Σελήνης σε χιλιόμετρα σε πραγματικό χρόνο και αστρονομικός εντοπισμός του ζωδιακού αστερισμού στον οποίο βρίσκονται ο Ήλιος και η Σελήνη.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Μετεωρίτες &amp; Οπτικοποίηση Εκλείψεων</b>
+                  <span>Ενεργές βροχές διαττόντων αστέρων με ένδειξη κορύφωσης, καθώς και διαδραστική προσομοίωση επερχόμενων ηλιακών και σεληνιακών εκλείψεων με υπολογισμό τύπου έκλειψης, μέγιστης κάλυψης και ώρας.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Ισημερίες &amp; Ηλιοστάσια</b>
+                  <span>Εαρινή/Φθινοπωρινή Ισημερία και Θερινό/Χειμερινό Ηλιοστάσιο με αντίστροφη μέτρηση ημερών και αναλυτικό ποσοστό προόδου της τρέχουσας εποχής του έτους.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. Notifications -->
+          <section class="manual-section" id="notifications">
+            <div class="section-header">
+              <div class="section-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+              <h2>8. Ειδοποιήσεις &amp; Υπενθυμίσεις</h2>
+            </div>
+            <div class="section-body">
+              <p>Το «Σήμερα» φροντίζει να μη χάσετε καμία σημαντική στιγμή των αγαπημένων σας προσώπων με αξιόπιστες, προγραμματισμένες ειδοποιήσεις.</p>
+
+              <h3>Τύποι &amp; Προηγμένες Επιλογές Ειδοποιήσεων</h3>
+              <ul class="manual-list">
+                <li><strong>Ημερήσια Πρωινή Ειδοποίηση:</strong> Σας ενημερώνει κάθε πρωί για τα κύρια ονόματα που γιορτάζουν.</li>
+                <li><strong>Ειδοποίηση Εορτάζουσας Επαφής:</strong> Εμφανίζει συγκεκριμένα τις επαφές του καταλόγου σας που έχουν ονομαστική εορτή ή γενέθλια.</li>
+                <li><strong>Καρφίτσωμα Ειδοποίησης:</strong> Κουμπί άμεσης ενέργειας πάνω στην ειδοποίηση της γραμμής κατάστασης για να παραμένει καρφιτσωμένη στην οθόνη μέχρι να την ξεκαρφιτσώσετε.</li>
+                <li><strong>Απογευματινή Προειδοποίηση (προηγούμενης ημέρας στις 19:00):</strong> Προαιρετική ειδοποίηση από το προηγούμενο απόγευμα ώστε να προλάβετε να οργανώσετε τις ευχές σας.</li>
+                <li><strong>Έξυπνη Ομαδοποίηση:</strong> Ξεχωριστή κατηγοριοποίηση για ονομαστικές εορτές, γενέθλια και επετείους.</li>
+                <li><strong>Αυτόματη Επαναφορά &amp; Ανάκτηση Χαμένων Ειδοποιήσεων (Catch-Up):</strong> Η εφαρμογή παρακολουθεί την επανεκκίνηση της συσκευής, την αλλαγή ζώνης ώρας και την αναβάθμιση της εφαρμογής, ενώ παράλληλα διαθέτει εφεδρικό μηχανισμό (<em>WorkManager Catch-Up</em>) που παραδίδει ειδοποιήσεις που καθυστέρησαν λόγω εξοικονόμησης μπαταρίας.</li>
+                <li><strong>Ειδοποιήσεις Παλαιού Ημερολογίου &amp; Ιστορικό Καταγραφής:</strong> Ανεξάρτητοι διακόπτες για εορτές του Παλαιού (Ιουλιανού) ημερολογίου, καθώς και ενσωματωμένο <em>Αρχείο Ειδοποιήσεων</em> με δυνατότητα αντιγραφής και εκκαθάρισης.</li>
+              </ul>
+
+              <h3>Προσαρμογή Ώρας &amp; Ήχων</h3>
+              <p>Μέσα από τις <em>Ρυθμίσεις &rarr; Ειδοποιήσεις</em> μπορείτε να:</p>
+              <ul class="manual-list">
+                <li>Ορίσετε την ακριβή ώρα λήψης (π.χ. 08:30 π.μ. ή 09:00 π.μ.).</li>
+                <li>Επιλέξετε ήχο, δόνηση ή αθόρυβη παράδοση.</li>
+                <li>Ενεργοποιήσετε ή να απενεργοποιήσετε ανεξάρτητα τις ειδοποιήσεις γενεθλίων ή εορτών επαφών.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 9. Widgets -->
+          <section class="manual-section" id="widgets">
+            <div class="section-header">
+              <div class="section-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/></svg>
+              </div>
+              <h2>9. Widgets Αρχικής Οθόνης</h2>
+            </div>
+            <div class="section-body">
+              <p>Η εφαρμογή προσφέρει μια πλούσια συλλογή από <strong>10 σύγχρονα Android Widgets</strong> (με υποστήριξη Material You) που προσαρμόζονται αυτόματα στο θέμα και στα χρώματα του κινητού σας, ενώ κάθε widget διαθέτει τη δική του οθόνη παραμετροποίησης (χρώματα, διαφάνεια, μέγεθος γραμματοσειράς και επιλογή ανοίγματος με 1 πάτημα ή αναδυόμενου παραθύρου).</p>
+
+              <h3>Πώς να προσθέσετε ένα Widget:</h3>
+              <div class="step-list">
+                <div class="step-item">
+                  <div class="step-num">1</div>
+                  <div class="step-content">
+                    <b>Πιέστε παρατεταμένα</b>
+                    <p>Κρατήστε πατημένο το δάχτυλό σας σε ένα κενό σημείο της αρχικής οθόνης του κινητού σας.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">2</div>
+                  <div class="step-content">
+                    <b>Επιλέξτε «Widgets»</b>
+                    <p>Αναζητήστε και επιλέξτε την εφαρμογή <strong>«Σήμερα»</strong> από τη λίστα.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">3</div>
+                  <div class="step-content">
+                    <b>Σύρετε στην οθόνη</b>
+                    <p>Επιλέξτε το επιθυμητό widget, σύρετέ το στην οθόνη και αλλάξτε το μέγεθός του κατά βούληση.</p>
+                  </div>
+                </div>
+              </div>
+
+              <h3>Διαθέσιμα Widgets (10):</h3>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>1. Εικόνα Αγίου με Αγιολόγιο</b>
+                  <span>Πλήρης καθημερινή επισκόπηση με ημερομηνία, εορτάζοντες, καιρικές συνθήκες, νηστεία και εικόνα Αγίου.</span>
+                </div>
+                <div class="feature-card">
+                  <b>2. Widget Μηνιαίου Ημερολογίου</b>
+                  <span>Πλήρες ημερολόγιο μηνός με ένδειξη αργιών, εκδηλώσεων και σημαντικών εορτών.</span>
+                </div>
+                <div class="feature-card">
+                  <b>3. Ημερολόγιο &amp; Μετεώγραμμα (4x3)</b>
+                  <span>Κομψή κάρτα επιτραπέζιου ημεροδείκτη στην αρχική οθόνη με ενσωματωμένο καιρό και κουμπί άμεσης ανανέωσης.</span>
+                </div>
+                <div class="feature-card">
+                  <b>4. Widget Επαφών &amp; Εορτών</b>
+                  <span>Διαδραστική λίστα των φίλων που γιορτάζουν σήμερα και τις επόμενες ημέρες με συντομεύσεις άμεσης επικοινωνίας.</span>
+                </div>
+                <div class="feature-card">
+                  <b>5. Widget Εικόνας Αγίου</b>
+                  <span>Η καθημερινή ορθόδοξη αγιογραφία του Αγίου της ημέρας.</span>
+                </div>
+                <div class="feature-card">
+                  <b>6. Widget Νηστείας</b>
+                  <span>Συμπαγές widget με τον επιτρεπόμενο διατροφικό κανόνα της ημέρας (λάδι, κρασί, ψάρι κλπ.).</span>
+                </div>
+                <div class="feature-card">
+                  <b>7. Widget Μετρητών &amp; Χρόνου</b>
+                  <span>Αριθμός ημέρας (π.χ. 302/365), ημέρες που απομένουν, εβδομάδα έτους και ποσοστό προόδου εποχής.</span>
+                </div>
+                <div class="feature-card">
+                  <b>8. Widget με Εικόνα Φόντου</b>
+                  <span>Προσαρμόσιμο γραφικό στοιχείο με εναλλασσόμενα εποχιακά εικαστικά τοπία.</span>
+                </div>
+                <div class="feature-card">
+                  <b>9. Ονομαστικές Εορτές Σήμερα</b>
+                  <span>Συμπαγές widget εστιασμένο αποκλειστικά στα ονόματα που γιορτάζουν σήμερα.</span>
+                </div>
+                <div class="feature-card">
+                  <b>10. Χρονική Επισκόπιση</b>
+                  <span>Ειδικό widget με δακτυλίους και μετρήσεις προόδου ημέρας, εβδομάδας, μήνα, εποχής και έτους.</span>
+                </div>
+              </div>
+
+              <h3>Ακριβής Ανανέωση Μεσανυχτίων</h3>
+              <p>Όλα τα widgets ανανεώνονται αυτόματα στις <strong>00:00:01</strong> ακριβώς τα μεσάνυχτα μέσω ειδικού συστήματος άμεσης αφύπνισης. Ο μηχανισμός αυτός λειτουργεί χωρίς ενεργή παρασκηνιακή διεργασία, εξασφαλίζοντας <strong>μηδενική κατανάλωση μπαταρίας</strong> κατά τη διάρκεια της νύχτας.</p>
+
+              <h3>Διαδραστικά Αναδυόμενα Παράθυρα με Εφέ Ημιδιαφανούς Γυαλιού</h3>
+              <p>Πατώντας πάνω σε επιλεγμένα στοιχεία των widgets στην αρχική οθόνη, ανοίγει ένα άμεσο αναδυόμενο παράθυρο με καλαίσθητο εφέ θολώματος παρασκηνίου (σε Android 12 και νεότερο), εμφανίζοντας άμεσα αναλυτικές λεπτομέρειες χωρίς να απαιτείται πλήρες άνοιγμα της εφαρμογής.</p>
+
+              <h3>Άμεσος Συγχρονισμός σε Πραγματικό Χρόνο</h3>
+              <p>Τα widgets ενημερώνονται αυτόματα όχι μόνο στις 00:00:01 τα μεσάνυχτα, αλλά και ακαριαία κάθε φορά που προστίθεται, διαγράφεται ή τροποποιείται μια επαφή ή ένα συμβάν ημερολογίου στη συσκευή σας μέσω αυτόματης ανίχνευσης αλλαγών.</p>
+            </div>
+          </section>
+
+          <!-- 10. Customization -->
+          <section class="manual-section" id="customization">
+            <div class="section-header">
+              <div class="section-icon purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </div>
+              <h2>10. Δυναμικά Πρόσθετα &amp; Ρυθμίσεις</h2>
+            </div>
+            <div class="section-body">
+              <h3>Αρθρωτή Σχεδίαση (21 Δυναμικά Πρόσθετα)</h3>
+              <p>Για να διατηρείται η εφαρμογή ελαφριά και ταχύτατη, το «Σήμερα» οργανώνει <strong>21 αρθρωτές λειτουργίες</strong> (ενσωματωμένες και προαιρετικά πακέτα λήψης) που διαχειρίζεστε ανά πάσα στιγμή μέσα από το μενού <em>«Πρόσθετα»</em>:</p>
+              <ul class="manual-list">
+                <li><strong>Ορθοδοξία &amp; Γνώση:</strong> Εικόνες Αγίων, Συναξάρι, Αναγνώσματα, <strong>Παλαιό Ημερολόγιο</strong>, <strong>Νηστίσιμες Συνταγές</strong>, Σαν Σήμερα, Αποφθέγματα, Παγκόσμιες Ημέρες, Επίσημες Αργίες &amp; Τηλέφωνα Ανάγκης.</li>
+                <li><strong>Επαφές, Ημερολόγιο &amp; Εργαλεία:</strong> Επαφές &amp; Ευχές, Ανταπόδοση Ευχών, Ημερολόγιο Συσκευής, Καιρός, Ήλιος &amp; Σελήνη, <strong>Υπολογιστής Ημερών &amp; Ηλικίας</strong> και λοιπά εργαλεία ταμπλό.</li>
+              </ul>
+
+              <h3>Προηγμένη Εμφάνιση, Γραμματοσειρές &amp; Εικονίδια</h3>
+              <ul class="manual-list">
+                <li><strong>Φωτεινό / Σκοτεινό Θέμα &amp; Απόλυτο Μαύρο (OLED):</strong> Αυτόματη εναλλαγή βάσει συστήματος ή πραγματικό μαύρο φόντο για οθόνες AMOLED.</li>
+                <li><strong>7 Γραμματοσειρές &amp; Κλίμακα (0.8x – 1.4x):</strong> Επιλέξτε ανάμεσα σε <em>System Default, Inter, Plus Jakarta Sans, GFS Didot, Open Sans, Carlito</em> και <em>Fira Code</em>, ρυθμίστε κλίμακα με ζωντανή προεπισκόπηση, στρογγυλέματα σχημάτων, στυλ στοιχείων, προσαρμοσμένα χρώματα/φόντο και απτική ανάδραση (Haptics).</li>
+                <li><strong>6 Δυναμικά Εικονίδια Εφαρμογής:</strong> Αυτόματο, Φωτεινό, Σκοτεινό, καθώς και τη νέα βυζαντινή σειρά <strong>Βυζαντινό Αυτόματο, Βυζαντινό Φωτεινό</strong> και <strong>Βυζαντινό Σκοτεινό</strong>.</li>
+                <li><strong>Επιδόσεις, Λιτή Λειτουργία (Lite Mode) &amp; Εφέ:</strong> Επιλογή <em>Λιτής Λειτουργίας</em> (Αυτόματο / Ενεργό / Ανενεργό), έλεγχος θολώματος κύλισης και εναλλαγής καρτών (Blur), θέση μηνυμάτων (Κορυφή/Κάτω), εμφάνιση κουμπιού Προσαρμογής Ταμπλό και έξοδος με μονό ή διπλό πάτημα.</li>
+              </ul>
+
+              <h3>Ανεξάρτητη Εξατομίκευση Στυλ Καρτών Ταμπλό</h3>
+              <p>Μέσα από την οθόνη <em>Ρυθμίσεις &rarr; Προσαρμογή Ταμπλό</em> (ή από το γρήγορο μενού κάθε κάρτας), έχετε πλήρη έλεγχο στο οπτικό στυλ κάθε ενότητας:</p>
+              <ul class="manual-list">
+                <li><strong>Κάρτα Ημερομηνίας (6 Στυλ):</strong> Καλλιτεχνική Τυπογραφία, Επιτραπέζιος Ημεροδείκτης, Μοντέρνο Μινιμαλιστικό, Ρετρό Πινακίδα, Συμπαγής Κορδέλα &amp; Μοντέρνο Widget.</li>
+                <li><strong>Κάρτα Καιρού (6 Στυλ &amp; 3 Λειτουργίες):</strong> Καμπύλη Θερμοκρασίας, Χρονολόγιο 4 Τετάρτων, Πίνακας 2x2, Συμπαγής Μπάρα, Ραβδόγραμμα &amp; Ατμοσφαιρικός Καιρός (με Ρεαλιστική, Συγχρονισμένη ή Προσαρμοστική εμφάνιση).</li>
+                <li><strong>Κάρτα Ήλιου &amp; Σελήνης (6 Στυλ) &amp; Χρονική Επισκόπιση (5 Στυλ):</strong> Συμπεριλαμβανομένων των νέων <em>Ηλιακού Ρολογιού 24ώρου</em> και <em>Ομόκεντρων Δακτυλίων</em>.</li>
+                <li><strong>Παλαιό Ημερολόγιο (6 Στυλ), Κάρτες Εορτολογίου, Επαφών, Συμβάντων, Αποφθεγμάτων &amp; Παγκόσμιων Ημερών.</strong></li>
+                <li><strong>Προβολή Εικόνας Αγίου (4 Επιλογές):</strong> Αυτόνομη κάρτα, Επικεφαλίδα στην κορυφή, αποκλειστικά στο Αγιολόγιο, ή απόκρυψη.</li>
+              </ul>
+
+              <h3>Ενημερώσεις, Ιστορικό Εκδόσεων &amp; Συνοδευτικές Εφαρμογές</h3>
+              <p>Η εφαρμογή υποστηρίζει ενσωματωμένες ενημερώσεις Google Play καθώς και επίσημη διανομή μέσω <strong>GitHub Releases</strong>. Μέσα από τις <em>Ρυθμίσεις &rarr; Περισσότερα / Σχετικά</em> έχετε πρόσβαση στο ενσωματωμένο <strong>Ιστορικό Εκδόσεων (Changelog)</strong>, στην επανεκκίνηση του <strong>Οδηγού Εφαρμογής</strong> και σε επιλεγμένες συνοδευτικές εφαρμογές (<em>OrthoRadio</em>, <em>Κομποσκοίνι</em>, <em>Μικρό Απόδειπνο</em>).</p>
+
+              <h3>Έξυπνη Αναζήτηση Ρυθμίσεων</h3>
+              <p>Στην κορυφή των Ρυθμίσεων υπάρχει ενσωματωμένη αναζήτηση με πλήρη ευρετηρίαση λέξεων-κλειδιών. Σας επιτρέπει να εντοπίσετε άμεσα οποιαδήποτε ρύθμιση (π.χ. «μαύρο», «ειδοποίηση», «δόνηση», «μπαταρία») και να μεταβείτε απευθείας σε αυτή χωρίς περιττή πλοήγηση σε υπομενού.</p>
+
+              <h3>Εξατομίκευση Συμπεριφοράς &amp; Μορφής Ώρας</h3>
+              <ul class="manual-list">
+                <li><strong>Επιλογή Αρχικής Καρτέλας:</strong> Ορισμός της οθόνης που ανοίγει πρώτη κατά την εκκίνηση της εφαρμογής (Ταμπλό, Επαφές, ή Ημερολόγιο).</li>
+                <li><strong>Μορφή Ώρας (24ωρη / 12ωρη) &amp; Εποχές:</strong> Επιλογή 24ωρης ή 12ωρης μορφής, Μετρικού ή Αυτοκρατορικού συστήματος μονάδων και Αστρονομικών vs Μετεωρολογικών εποχών.</li>
+              </ul>
+
+              <h3>Επιλεκτικά Αντίγραφα Ασφαλείας &amp; Μεταφορά σε Νέα Συσκευή</h3>
+              <p>Όλες οι βάσεις, οι προτιμήσεις, οι προσωπικές σημειώσεις, τα προσαρμοσμένα στυλ και οι αντιστοιχίσεις επαφών εξάγονται σε συμπιεσμένο αρχείο ZIP. Κατά την επαναφορά εμφανίζεται <strong>παράθυρο προεπισκόπησης</strong> όπου επιλέγετε αν θα επαναφέρετε <em>Βάσεις Δεδομένων</em>, <em>Προτιμήσεις</em> ή και τα δύο, ενώ η εφαρμογή σας προτείνει αυτόματα τη λήψη τυχόν πρόσθετων που λείπουν:</p>
+              
+              <div class="step-list">
+                <div class="step-item">
+                  <div class="step-num">1</div>
+                  <div class="step-content">
+                    <b>Δημιουργία Αντιγράφου</b>
+                    <p>Ανοίξτε τις <em>Ρυθμίσεις &rarr; Αντίγραφα ασφαλείας &rarr; Δημιουργία αντιγράφου</em>. Επιλέξτε πού θέλετε να αποθηκευτεί το αρχείο ZIP (τοπικά στα Έγγραφα ή απευθείας στο Google Drive).</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">2</div>
+                  <div class="step-content">
+                    <b>Μεταφορά Αρχείου</b>
+                    <p>Στείλτε το αρχείο ZIP στη νέα σας συσκευή μέσω διαδικτυακού αποθηκευτικού χώρου, μηνύματος ή καλωδίου σύνδεσης.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">3</div>
+                  <div class="step-content">
+                    <b>Επαναφορά Αντιγράφου</b>
+                    <p>Στη νέα συσκευή, ανοίξτε το «Σήμερα», μεταβείτε στις <em>Ρυθμίσεις &rarr; Αντίγραφα ασφαλείας &rarr; Επαναφορά αντιγράφου</em> και επιλέξτε το αρχείο ZIP. Όλες οι ρυθμίσεις σας αποκαθίστανται ακαριαία.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 11. Troubleshooting -->
+          <section class="manual-section" id="troubleshooting">
+            <div class="section-header">
+              <div class="section-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <h2>11. Αξιοπιστία, Μπαταρία &amp; Επίλυση Προβλημάτων</h2>
+            </div>
+            <div class="section-body">
+              <p>Στις σύγχρονες εκδόσεις Android, οι κατασκευαστές συσκευών εφαρμόζουν πολύ επιθετικούς μηχανισμούς εξοικονόμησης ενέργειας που ενδέχεται να αναστείλουν την εφαρμογή στο παρασκήνιο. Αυτό μπορεί να προκαλέσει καθυστέρηση στις πρωινές ειδοποιήσεις εορτολογίου (π.χ. 09:00 π.μ.) ή μη αλλαγή ημερομηνίας στα Widgets τα μεσάνυχτα (00:00).</p>
+
+              <h3>Έλεγχος Καλής Λειτουργίας &amp; Αρχεία Καταγραφής (Logs)</h3>
+              <p>Το «Σήμερα» περιλαμβάνει ένα ενσωματωμένο διαγνωστικό εργαλείο: μεταβείτε στις <em>Ρυθμίσεις &rarr; Κατάσταση εφαρμογής</em> (ή πατήστε το σχετικό εικονίδιο διάγνωσης). Εκεί θα δείτε με μια ματιά αν όλα τα δικαιώματα και οι ρυθμίσεις μπαταρίας είναι σωστά ρυθμισμένα με πράσινη ένδειξη. Επιπλέον, στα εργαλεία διάγνωσης περιλαμβάνονται το <strong>Αρχείο Ειδοποιήσεων</strong>, το <strong>Αρχείο Widgets</strong> και το <strong>Αρχείο Σφαλμάτων (Crash Log)</strong> για εύκολο έλεγχο ή αντιγραφή/αποστολή αναφοράς.</p>
+
+              <h3>Ρύθμιση Μπαταρίας ανά Κατασκευαστή (Ενημέρωση 2026):</h3>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Xiaomi / POCO / Redmi (HyperOS &amp; MIUI)</b>
+                  <span>1. <em>Ρυθμίσεις &rarr; Εφαρμογές &rarr; Διαχείριση εφαρμογών &rarr; Σήμερα &rarr; Εξοικονόμηση μπαταρίας:</em> Επιλέξτε <strong>«Χωρίς περιορισμούς»</strong>.<br>2. Ενεργοποιήστε την <strong>«Αυτόματη έναρξη»</strong> και τη δευτερεύουσα εκκίνηση.<br>3. Στις πρόσφατες εφαρμογές, κλειδώστε την εφαρμογή με το <strong>λουκέτο</strong>.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Samsung (One UI 6 &amp; 7)</b>
+                  <span>1. <em>Ρυθμίσεις &rarr; Εφαρμογές &rarr; Σήμερα &rarr; Μπαταρία:</em> Επιλέξτε <strong>«Χωρίς περιορισμούς»</strong>.<br>2. <em>Φροντίδα συσκευής &rarr; Μπαταρία &rarr; Όρια χρήσης στο παρασκήνιο &rarr; Εφαρμογές που δεν τίθενται ποτέ σε αδράνεια:</em> Προσθέστε το «Σήμερα».<br>3. Στις πρόσφατες εφαρμογές, πατήστε το εικονίδιο και επιλέξτε <strong>«Κλείδωμα»</strong>.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Huawei / Honor (EMUI / HarmonyOS / MagicOS)</b>
+                  <span>1. <em>Ρυθμίσεις &rarr; Μπαταρία &rarr; Εκκίνηση εφαρμογών &rarr; Σήμερα:</em> Επιλέξτε <strong>«Μη αυτόματη διαχείριση»</strong> και ενεργοποιήστε: <em>Αυτόματη έναρξη</em>, <em>Δευτερεύουσα εκκίνηση</em>, <em>Εκτέλεση στο παρασκήνιο</em>.<br>2. <em>Ειδική πρόσβαση &rarr; Βελτιστοποίηση μπαταρίας:</em> Επιλέξτε <strong>«Να μην βελτιστοποιηθεί»</strong>.</span>
+                </div>
+                <div class="feature-card">
+                  <b>OnePlus / OPPO / Realme (OxygenOS / ColorOS)</b>
+                  <span>1. <em>Ρυθμίσεις &rarr; Εφαρμογές &rarr; Διαχείριση εφαρμογών &rarr; Σήμερα &rarr; Χρήση μπαταρίας:</em> Ενεργοποιήστε <strong>«Δραστηριότητα στο παρασκήνιο»</strong> και <strong>«Αυτόματη εκκίνηση»</strong>.<br>2. <em>Περισσότερες ρυθμίσεις μπαταρίας:</em> Επιλέξτε <strong>«Να μην βελτιστοποιηθεί»</strong>.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Google Pixel / Motorola / Sony (Καθαρό Android)</b>
+                  <span>1. <em>Ρυθμίσεις &rarr; Εφαρμογές &rarr; Όλες οι εφαρμογές &rarr; Σήμερα &rarr; Χρήση μπαταρίας εφαρμογής:</em> Επιλέξτε <strong>«Χωρίς περιορισμούς»</strong>.<br>2. Η ρύθμιση αποτρέπει την αναστολή λειτουργίας από την <em>Προσαρμόσιμη μπαταρία</em>.</span>
+                </div>
+              </div>
+
+              <h3>Έγκαιρες Ειδοποιήσεις Ακριβείας</h3>
+              <p>Σε όλες τις σύγχρονες εκδόσεις Android, απαιτείται η ειδική άδεια <strong>«Ακριβείς συναγερμοί &amp; υπενθυμίσεις»</strong>. Αυτή η άδεια εγγυάται ότι η πρωινή ειδοποίηση του εορτολογίου θα ενεργοποιηθεί στο ακριβές προγραμματισμένο λεπτό, καθώς και ότι τα widgets της αρχικής οθόνης θα αλλάξουν ημερομηνία ακριβώς στις 00:00 τα μεσάνυχτα, ακόμη και όταν η συσκευή βρίσκεται σε κατάσταση βαθιάς εξοικονόμησης ενέργειας.</p>
+
+              <h3>Τι να κάνετε αν «παγώσει» το Widget (Αναλυτικός Οδηγός Επίλυσης)</h3>
+              <p>Στο σύγχρονο Android, τα widgets της αρχικής οθόνης δεν τρέχουν αυτόνομα, αλλά αποτελούν προβολές που ανανεώνονται από την εφαρμογή και φιλοξενούνται από την επιφάνεια εργασίας (Launcher) του κινητού σας. Εάν παρατηρήσετε ότι ένα widget στην αρχική σας οθόνη δεν άλλαξε ημερομηνία τα μεσάνυχτα ή δεν ανανεώνει τα ονόματα:</p>
+              <ul class="manual-list">
+                <li><strong>Άμεση Επαναφορά με 1 Πάτημα:</strong> Ένα απλό πάτημα πάνω στο widget ανοίγει την εφαρμογή. Με το άνοιγμα, η εφαρμογή δίνει άμεση εντολή στο σύστημα για <em>εξαναγκασμένη επαναφόρτωση όλων των widgets</em>, ενημερώνοντας ακαριαία την ημερομηνία, τα εορτάζοντα ονόματα και τον καιρό.</li>
+                <li><strong>Έλεγχος Εξοικονόμησης Ενέργειας &amp; Αδειών:</strong> Εάν το πάγωμα επαναλαμβάνεται κάθε βράδυ τα μεσάνυχτα, η συσκευή σας θέτει την εφαρμογή σε αναστολή. Ακολουθήστε πιστά τις οδηγίες ρύθμισης μπαταρίας για τον κατασκευαστή του κινητού σας παραπάνω («Χωρίς περιορισμούς»).</li>
+                <li><strong>Αφαίρεση και Επανατοποθέτηση (Re-add Widget):</strong> Σε περίπτωση αλλαγής μεγέθους γραμματοσειράς, κλίμακας οθόνης ή θέματος (Σκοτεινό/Φωτεινό), η επιφάνεια εργασίας διατηρεί παλιές προσωρινές διαστάσεις. Κρατήστε πατημένο το widget, σύρετέ το στην «Κατάργηση» και προσθέστε το εκ νέου στην αρχική οθόνη.</li>
+                <li><strong>Λειτουργία Γενικής Εξοικονόμησης Μπαταρίας του Κινητού:</strong> Όταν η μπαταρία της συσκευής πέσει σε χαμηλό ποσοστό (π.χ. κάτω από 20%) και ανάψει η λειτουργία εξοικονόμησης μπαταρίας του Android, το λειτουργικό σύστημα αναστέλλει αυτόματα την ανανέωση όλων των widgets τρίτων εφαρμογών. Μόλις συνδέσετε τη συσκευή στον φορτιστή, η ανανέωση αποκαθίσταται.</li>
+                <li><strong>Επανεκκίνηση Επιφάνειας Εργασίας (Launcher):</strong> Σε ορισμένες περιπτώσεις (ιδίως μετά από ενημερώσεις συστήματος), η επιφάνεια εργασίας κρατά παγωμένη προσωρινή μνήμη (cache). Μια απλή επανεκκίνηση της συσκευής αποκαθιστά πλήρως την επικοινωνία.</li>
+                <li><strong>Συγχρονισμός Νέων Επαφών &amp; Συμβάντων:</strong> Εάν προσθέσατε νέα επαφή ή ημερολογιακό συμβάν και δεν εμφανίστηκε αμέσως στο widget, ανοίξτε το «Σήμερα» για 2 δευτερόλεπτα ώστε να διαβαστούν οι αλλαγές και να ενημερωθεί το widget.</li>
+              </ul>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ENGLISH -->
+  <div id="content-en" style="display: none;">
+    <header class="page-hero">
+      <div class="wrap">
+        <div class="hero-badge"><span class="badge">Official Documentation</span></div>
+        <h1>User <span>Manual.</span></h1>
+        <p class="sub">Complete feature guide, customization instructions, and documentation for the "Simera" app.</p>
+        
+        <div class="search-bar-wrap">
+          <div class="search-bar">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="manual-search-en" placeholder="Search user manual..." aria-label="Search manual" oninput="filterManual('en')" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="manual-layout">
+        <!-- Sidebar TOC -->
+        <aside class="toc-card" aria-label="Table of Contents">
+          <div class="toc-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Contents
+          </div>
+          <nav class="toc-nav">
+            <a href="#en-intro" class="toc-link"><span>1.</span> Introduction &amp; Principles</a>
+            <a href="#en-onboarding" class="toc-link"><span>2.</span> Getting Started &amp; Permissions</a>
+            <a href="#en-hub" class="toc-link"><span>3.</span> Main Dashboard &amp; Gestures</a>
+            <a href="#en-contacts" class="toc-link"><span>4.</span> Contacts, Celebrations &amp; Wishes</a>
+            <a href="#en-calendar" class="toc-link"><span>5.</span> Device Calendar</a>
+            <a href="#en-orthodoxy" class="toc-link"><span>6.</span> Orthodoxy &amp; Calendar</a>
+            <a href="#en-utilities" class="toc-link"><span>7.</span> Utilities &amp; Knowledge</a>
+            <a href="#en-notifications" class="toc-link"><span>8.</span> Notifications</a>
+            <a href="#en-widgets" class="toc-link"><span>9.</span> Home Screen Widgets</a>
+            <a href="#en-customization" class="toc-link"><span>10.</span> Features &amp; Backup</a>
+            <a href="#en-troubleshooting" class="toc-link"><span>11.</span> Reliability &amp; Battery</a>
+          </nav>
+        </aside>
+
+        <!-- Content Sections -->
+        <div class="content-area" id="manual-sections-en">
+          
+          <!-- 1. Intro -->
+          <section class="manual-section" id="en-intro">
+            <div class="section-header">
+              <div class="section-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="12 6 12 12 14 14"/></svg>
+              </div>
+              <h2>1. Introduction &amp; Principles</h2>
+            </div>
+            <div class="section-body">
+              <p><strong>"Simera"</strong> (Σήμερα) is a feature-packed, elegant daily dashboard and Greek name day calendar engineered for Android. Built from scratch with emphasis on blazing speed, clean design, and uncompromising privacy.</p>
+              
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>100% Free Forever</b>
+                  <span>Zero subscriptions, no in-app purchases, zero paywalls. Everything is open to everyone.</span>
+                  <span class="chip">FREE</span>
+                </div>
+                <div class="feature-card">
+                  <b>Privacy by Design</b>
+                  <span>Zero ads, zero trackers, zero data harvesting. All personal data remains strictly on your device.</span>
+                  <span class="chip">PRIVACY</span>
+                </div>
+                <div class="feature-card">
+                  <b>Fully Offline</b>
+                  <span>Name days, saint bios, national holidays, and astronomical data work without internet access.</span>
+                  <span class="chip">OFFLINE</span>
+                </div>
+                <div class="feature-card">
+                  <b>Local AES-256 Encryption</b>
+                  <span>All local database packages are compressed with GZIP and secured using AES-256-GCM authenticated encryption.</span>
+                  <span class="chip">SECURITY</span>
+                </div>
+                <div class="feature-card">
+                  <b>10-Year Heritage</b>
+                  <span>The natural successor of the popular "Agenda" app, modernised with cutting-edge tech.</span>
+                  <span class="chip">LEGACY</span>
+                </div>
+                <div class="feature-card">
+                  <b>Bilingual (Greek &amp; English)</b>
+                  <span>Full Greek and English interface with instant in-app switching and localized databases.</span>
+                  <span class="chip">LANGUAGE</span>
+                </div>
+              </div>
+
+              <div class="callout note">
+                <div class="callout-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div>
+                  <strong>Release Status:</strong> The application is published on Google Play in <em>Public Beta</em> as well as via <em>GitHub Releases</em>, developed as a passionate ad-free hobby project with zero commercial motives.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Onboarding -->
+          <section class="manual-section" id="en-onboarding">
+            <div class="section-header">
+              <div class="section-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </div>
+              <h2>2. Getting Started &amp; Permissions</h2>
+            </div>
+            <div class="section-body">
+              <p>Upon launching the app for the first time, a redesigned <strong>5-step onboarding walkthrough</strong> guides you through essential setup (and can be re-opened anytime from <em>Settings &rarr; More &rarr; App Guide</em>):</p>
+
+              <div class="step-list">
+                <div class="step-item">
+                  <div class="step-num">1</div>
+                  <div class="step-content">
+                    <b>Welcome &amp; Language Selector</b>
+                    <p>Introduction to the core tenets of the app (Offline first, privacy by design, 100% free) with an instant <strong>Ελληνικά / English</strong> language switcher at the top.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">2</div>
+                  <div class="step-content">
+                    <b>Contacts Permission or In-App Database</b>
+                    <p>Requests permission to read contacts <strong>strictly locally</strong> to identify celebrating friends and birthdays, or choose <strong>"Use App Database Only"</strong> without granting phonebook access.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">3</div>
+                  <div class="step-content">
+                    <b>Daily Nameday Notification</b>
+                    <p>Select your preferred notification time (default: <strong>09:00 AM</strong>) to receive daily celebrations.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">4</div>
+                  <div class="step-content">
+                    <b>Feature Level Selection</b>
+                    <p>Pick the profile that suits you best (<strong>Basic</strong>, <strong>Everyday</strong>, <strong>Orthodox</strong>, or <strong>Full</strong>) so the app automatically downloads and configures the corresponding modular packs.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">5</div>
+                  <div class="step-content">
+                    <b>Explore &amp; Launch</b>
+                    <p>Final summary and instant transition to the primary dashboard.</p>
+                  </div>
+                </div>
+              </div>
+
+              <h3>Device Permissions Justification:</h3>
+              <ul class="manual-list">
+                <li><strong>Contacts (READ_CONTACTS):</strong> Allows matching names and birthdays with the liturgical calendar. No contact details ever leave your device.</li>
+                <li><strong>Notifications (POST_NOTIFICATIONS):</strong> Required in Android 13+ to post daily morning celebration summaries and reminders.</li>
+                <li><strong>Location (LOCATION):</strong> Used strictly to calculate local sunrise, sunset, moon phases, and weather forecasts. Can be substituted by entering your city manually.</li>
+              </ul>
+
+              <h3>3 Location Modes &amp; Privacy</h3>
+              <p>The application respects your privacy with three distinct location detection methods:</p>
+              <ul class="manual-list">
+                <li><strong>High-Precision GPS:</strong> Automatic determination using your device's location sensor for maximum accuracy in solar/lunar calculations and weather.</li>
+                <li><strong>IP Geolocation (No GPS Required):</strong> Resolves your approximate city via internet connection without requiring Android GPS permissions.</li>
+                <li><strong>Manual City Selection (100% Offline &amp; Privacy Mode):</strong> Choose from a built-in directory of Greek/Cypriot/international cities or enter coordinates manually with zero sensor access and zero external network calls.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 3. Hub -->
+          <section class="manual-section" id="en-hub">
+            <div class="section-header">
+              <div class="section-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+              <h2>3. Main Dashboard (Hub)</h2>
+            </div>
+            <div class="section-body">
+              <p>The <strong>Hub</strong> is your central workspace, displaying contextual daily information on beautiful interactive cards.</p>
+
+              <h3>Gestures, Quick Navigation &amp; Daily Share</h3>
+              <p>Navigating the app is swift and responsive with natural touch gestures and quick-access tools:</p>
+              <ul class="manual-list">
+                <li><strong>Horizontal Swipe (Left / Right):</strong> Swipe across the main screen to seamlessly jump to the next or previous day.</li>
+                <li><strong>"Today" Quick Jump:</strong> When browsing past or future dates, tap the "Today" button in the navigation bar to instantly return to today.</li>
+                <li><strong>Date Picker:</strong> Tap the date title at the top to reveal a full calendar dialog and jump to any custom date across decades.</li>
+                <li><strong>Quick Jump Floating Button:</strong> Translucent glass button that opens an instant card directory to jump straight to any active dashboard card (showing pinned indicators and event/contact badges).</li>
+                <li><strong>Card Quick Menu:</strong> Open quick actions from any card (or long-press) to immediately switch styles, reorder, customize layout, or hide the card.</li>
+                <li><strong>Event Counters Bar &amp; Zen Ambient Mode:</strong> Optional top bar displaying daily counters (name days, birthdays, events, reminders), plus a peaceful animated hammock scene whenever all Hub cards are disabled.</li>
+                <li><strong>Daily Share:</strong> Export and share a styled daily summary card (1080px, <strong>4:5 Portrait</strong> or <strong>9:16 Story</strong>) with customizable backgrounds: <em>Week Image</em>, <em>Weather (Live Sky)</em>, or <em>Minimal</em>.</li>
+              </ul>
+
+              <h3>Date Card &amp; 6 Distinct Styles</h3>
+              <p>Customize the primary header date card with your choice of 6 design aesthetics:</p>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Editorial Typography</b>
+                  <span>Artistic, high-end editorial magazine layout with refined typefaces.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Desk Calendar</b>
+                  <span>Classic spiral desk calendar with binder rings and torn leaf aesthetic.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Modern Minimal</b>
+                  <span>Clean, uncluttered modern layout with subtle information badges.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Retro Flip Board</b>
+                  <span>Vintage mechanical flip-clock style with pronounced depth and contrast.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Compact Banner</b>
+                  <span>Space-efficient horizontal strip for instant overview of the date.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Modern Widget</b>
+                  <span>Clean, contemporary aesthetic inspired by modern iOS calendar widgets.</span>
+                </div>
+              </div>
+
+              <h3>Seasonal Holiday Effects &amp; 25 Interactive Easter Eggs</h3>
+              <p>The Date Card dynamically comes alive across 25 major holidays, anniversaries, and seasons with custom animations and interactive easter eggs:</p>
+              <ul class="manual-list">
+                <li><strong>National Anniversaries (March 25, October 28 &amp; Cyprus October 1):</strong> Fluttering Greek (and Cypriot) flags along the top edge plus a spectacular <strong>Rafale F3R Aegean airshow flyover</strong>!</li>
+                <li><strong>April Fools' Day &amp; Friday/Tuesday the 13th:</strong> On April 1, the card playfully flips upside-down to show "32 March" with a 3D flip animation on tap; on Friday or Tuesday the 13th, a lucky black cat appears and meows when tapped!</li>
+                <li><strong>Easter, Holy Week &amp; Resurrection:</strong> Interactive red egg cracking duel, Golgotha crosses, Epitaphios procession, resurrection candles, Easter fireworks, and an interactive greeting wish overlay.</li>
+                <li><strong>Christmas, Theophany &amp; New Year:</strong> Twinkling fairy lights, decorated tree, Christmas Star, Theophany dove, New Year fireworks, interactive gift boxes, and New Year wish overlay.</li>
+                <li><strong>Traditional &amp; Seasonal Customs:</strong> Clean Monday kite, Tsiknopempti barbecue smoke, "Martis" bracelet, May Day wreath, summer sailing boat &amp; lighthouse, August full moon, autumn snail &amp; rainbow, snowy cabin &amp; snowman during snowfall, and spring moth.</li>
+                <li><strong>Interactive Confetti Burst:</strong> Tapping on the large day number triggers a cheerful burst of celebratory confetti.</li>
+              </ul>
+
+              <h3>Hero Header Modes</h3>
+              <p>Elevate the main dashboard with dynamic top banners that adapt to seasons and current conditions:</p>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Seasonal Week Images</b>
+                  <span>52 curated high-definition seasonal landscapes automatically cycling each week of the year.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Live Weather Animation</b>
+                  <span>Real-time dynamic weather animations (rain, snowfall, sunshine, clouds, thunderstorms) synced with current conditions at your location.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Saint Icon Header</b>
+                  <span>Prominent top-of-screen display of the patron Saint's Byzantine icon for the current day.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Minimal / Disabled</b>
+                  <span>Clean, uncluttered layout without hero media for maximum on-screen information density.</span>
+                </div>
+              </div>
+
+              <h3>Week Timeline</h3>
+              <p>A 7-day horizontal calendar strip enabling swift navigation between days. Position it at the <strong>Top</strong>, inside the <strong>Bottom Bar</strong>, or toggle it <strong>Off</strong>.</p>
+
+              <h3>Customizing the Hub Layout</h3>
+              <p>Tailor your dashboard to match your personal routine:</p>
+              <ul class="manual-list">
+                <li><strong>Toggle Visibility:</strong> Hide sections you don't use.</li>
+                <li><strong>Reorder Cards:</strong> Drag and drop cards to bring your most important data to the top.</li>
+                <li><strong>Pinning:</strong> Keep key cards persistently pinned.</li>
+                <li><strong>Per-card Styles:</strong> Select independent layout styles for dashboard modules:
+                  <ul style="margin-top: 0.35rem; padding-left: 1.25rem;">
+                    <li><em>Weather (6 Styles &amp; 3 Appearance Modes):</em> Temperature Curve (spline chart), Quad Timeline (6-hour columns), Expanded Meteo Dashboard (2x2 grid), Compact Weather Strip, Meteo Bar Chart, and <strong>Atmospheric Weather</strong> (hero visual card with live weather effects). Also customize color mood (<em>Realistic</em>, <em>Theme Sync</em>, <em>Adaptive Mood</em>) and unit system (<strong>Metric</strong> or <strong>Imperial</strong>).</li>
+                    <li><em>Sun &amp; Moon (6 Styles):</em> Full Astro Dashboard (4-grid), Celestial Dual Arc, Day/Night Timeline, Lunar Elegance Minimal, Sun Orbit Path, and <strong>24h Solar Dial</strong>.</li>
+                    <li><em>Daily Stats (5 Styles):</em> Triple Progress (Month/Season/Year), Full Metrics Dashboard, Season Arc Focus, Dual Season &amp; Year Arcs, and <strong>Concentric Rings</strong>.</li>
+                    <li><em>Old Calendar (6 Styles):</em> Independent styling for the Julian calendar dashboard card.</li>
+                    <li><em>Saint Icon (4 Modes):</em> Standalone card, Hero Header at the top, Agiologio screen only, or completely hidden.</li>
+                  </ul>
+                </li>
+              </ul>
+
+              <h3>Main Menu &amp; Dynamic Ambient Lighting</h3>
+              <p>The central navigation drawer provides extensive layout styling and visual customization:</p>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Bento Grid</b>
+                  <span>Modern asymmetrical Bento Box grid with varied card proportions for a refined visual rhythm.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Standard Grid</b>
+                  <span>Uniform square tiles for balanced visual scanning and quick access.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Detailed List</b>
+                  <span>Full-width vertical rows with explanatory labels optimized for easy one-handed operation.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Grouped Cards</b>
+                  <span>Organized by topic into liturgical, social, tools, and application preferences.</span>
+                </div>
+              </div>
+              <ul class="manual-list" style="margin-top: 1rem;">
+                <li><strong>Reordering &amp; Tile Spans:</strong> Drag items to reorganize navigation order and toggle tile width (single column or full 2-column span).</li>
+                <li><strong>Dynamic Ambient Lighting Glow:</strong> Choose between <em>Theme-based</em> subtle glowing accents or <em>Category-based</em> reactive glow (Gold for Liturgical, Green for Social/Contacts, Cyan/Blue for Astronomy &amp; Tools).</li>
+              </ul>
+
+              <h3>Tablets &amp; Foldables (Adaptive Two-Pane Layout)</h3>
+              <p>Simera is fully architected for modern large screens, foldables, and Android tablets:</p>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Two-Pane Adaptive UI</b>
+                  <span>In landscape orientation or on tablet screens, dashboard cards cleanly arrange into an ergonomic dual-column layout rather than stretching.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Dedicated Side Panel</b>
+                  <span>The Saint Icon or weekly landscape banner resides in a dedicated side container, maintaining comfortable reading width for all cards.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Contacts & Wishes -->
+          <section class="manual-section" id="en-contacts">
+            <div class="section-header">
+              <div class="section-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h2>4. Contacts, Celebrations &amp; Wishes</h2>
+            </div>
+            <div class="section-body">
+              <p>The <strong>"Contacts"</strong> tab integrates your address book with the liturgical calendar, intelligently detecting celebratory occasions and birthdays.</p>
+
+              <h3>Smart Matching &amp; Filters</h3>
+              <p>The built-in phonetic and nickname engine matches Greek names, diminutives, and latinised spellings (e.g., "George" &rarr; "Γεώργιος"). Filter easily by:</p>
+              <ul class="manual-list">
+                <li><strong>Name Days:</strong> Contacts celebrating their feast today.</li>
+                <li><strong>Birthdays:</strong> Contacts celebrating their birthday today or upcoming.</li>
+                <li><strong>Anniversaries:</strong> Custom remembered milestones.</li>
+                <li><strong>Name Format &amp; Account Filters:</strong> Toggle between "First Last" and "Last First" name formats, and filter contacts from specific accounts (e.g. Google Account only, local SIM only).</li>
+                <li><strong>Zodiac Sign on Birthdays:</strong> Automatic astrological constellation badge displayed alongside celebrating contacts.</li>
+                <li><strong>Nicknames &amp; Latinised Greeklish:</strong> Intelligent matching for colloquial nicknames and latin-character spellings.</li>
+              </ul>
+
+              <h3>One-Tap Direct Actions</h3>
+              <p>Reach out instantly via dedicated buttons: Phone Call, SMS, Viber, Telegram, or WhatsApp.</p>
+
+              <h3>Dedicated Contact Profile &amp; Individual Notification Overrides</h3>
+              <p>Tapping on any contact opens a comprehensive profile screen:</p>
+              <ul class="manual-list">
+                <li><strong>Personal Event Timeline:</strong> Name day overview, birthday countdown timer, personal anniversary tracking, and private notes.</li>
+                <li><strong>Per-Contact Notification Overrides:</strong> Configure custom alert rules or mute notifications for specific individuals (e.g., muting work colleagues without altering global settings) via dedicated per-contact settings.</li>
+                <li><strong>All-in-One Communication Hub:</strong> Quick-action buttons for Call, SMS, WhatsApp, Viber, and Telegram all in one place.</li>
+              </ul>
+
+              <h3>Greeting Templates, Vocative Engine &amp; Card Studio</h3>
+              <ul class="manual-list">
+                <li><strong>Automatic Vocative Case:</strong> Integrated grammar inflection engine and Greek name lexicon that automatically places contacts into the correct vocative case (e.g., "Χρόνια πολλά, Γιώργο!", "Κωνσταντίνε", "Νικόλα", "Δημήτρη").</li>
+                <li><strong>Tone Selection:</strong> Friendly, Formal, Humorous, Romantic, or Concise greetings.</li>
+                <li><strong>Greeting Card Studio:</strong> Convert any wish into a styled high-resolution graphic card with custom fonts, palettes, stamps, and 1:1 square or 9:16 vertical Story formats.</li>
+                <li><strong>Group Wishes, Sent Tracking &amp; Muted Section:</strong> Select multiple celebrating contacts and a messaging channel (SMS, WhatsApp, Viber, Telegram) to send personalized wishes sequentially in the proper Greek vocative. Contacts you have already wished today are grouped with tracking badges to prevent duplicates, while muted contacts sit in a collapsible section at the bottom of the Contacts tab.</li>
+              </ul>
+
+              <h3>Multiple Feast Days &amp; Custom Celebrations</h3>
+              <p>Through the options menu in the Contacts tab, you have access to advanced customisation tools:</p>
+              <ul class="manual-list">
+                <li><strong>Contacts with Multiple Feast Dates:</strong> Many traditional names have multiple celebration days throughout the year (e.g. <em>Maria: August 15 or November 21; John: January 7 or August 29</em>). You can assign the specific date each friend observes so you only receive reminders on that day.</li>
+                <li><strong>Contacts without a Feast Day:</strong> For friends with non-traditional or foreign names, manually assign a custom celebration date or create a personal remembrance.</li>
+                <li><strong>Custom Nameday Database Manager:</strong> Full-featured local calendar editor. Add custom, rare, or foreign names to your device's calendar, configure specific feast dates or movable Easter-based offsets, and edit or delete entries via a modern bottom sheet.</li>
+                <li><strong>In-App Contacts &amp; Custom Photos:</strong> Store and manage contacts directly in the local app database (independent of device phonebook), configure custom feast days, birthdays, and assign or remove custom contact photos from your gallery.</li>
+              </ul>
+
+              <h3>WishBack (Reciprocity &amp; Monthly Analytics)</h3>
+              <p>A unique social reciprocity system to make sure you never forget returning birthday and name day greetings:</p>
+              <ul class="manual-list">
+                <li><strong>3-Step Reciprocity Wizard:</strong> Pick your celebration date, check off contacts who reached out to you (along with their communication channel), and let the app automatically schedule return reminders when their celebrations arrive.</li>
+                <li><strong>Monthly Bar Chart Analytics:</strong> Interactive bar graph showing social engagement distribution across the 12 months with a detail bottom sheet.</li>
+              </ul>
+
+              <h3>Real-Time Live Synchronization</h3>
+              <p>The app continuously monitors device contacts in real time. If you add, edit, or delete any contact in external apps (such as Google Contacts, WhatsApp, or Dialer), "Simera" immediately detects the change, refreshes its internal screens automatically, and forces an instant update across all home screen widgets!</p>
+            </div>
+          </section>
+
+          <!-- 5. Calendar -->
+          <section class="manual-section" id="en-calendar">
+            <div class="section-header">
+              <div class="section-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <h2>5. Device Calendar &amp; Events</h2>
+            </div>
+            <div class="section-body">
+              <p>When the <strong>Device Calendar</strong> extension is enabled, an additional central tab displays and manages events synced with Google Calendar, Outlook, and local accounts.</p>
+
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Schedule View</b>
+                  <span>Continuous chronological feed of upcoming agenda events.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Day View</b>
+                  <span>Detailed hourly timeline for precise scheduling.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Week View</b>
+                  <span>Comprehensive 7-day layout across all calendars.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Month View</b>
+                  <span>Full monthly grid displaying event indicators and public holidays.</span>
+                </div>
+              </div>
+
+              <h3>Special Calendars &amp; Google Calendar Sync</h3>
+              <p>Through the <strong>Special Calendars Manager</strong>, export and continuously sync standalone calendars into your Google Account or Local device storage:</p>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Contact Name Days</b>
+                  <span>Creates recurring all-day calendar events for all celebrating friends in your contacts.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Full Ecclesiastical Calendar</b>
+                  <span>Daily namedays (both fixed and movable cycles) mapped directly into your calendar.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Synaxarion &amp; Holidays</b>
+                  <span>Saints commemorating each day and official Greek / Cypriot public holidays.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Curated Sports Feeds</b>
+                  <span>One-click subscription to official match fixtures (Greek National Team, Olympiacos, Panathinaikos, PAOK, AEK, Aris, OFI, etc.).</span>
+                </div>
+              </div>
+
+              <h3>Real-Time Calendar Synchronization</h3>
+              <p>Similarly to contacts, the app monitors device calendar events in real time. Any newly scheduled appointment or cancelled event instantly updates within the app views and home screen widgets without requiring manual refresh.</p>
+            </div>
+          </section>
+
+          <!-- 6. Orthodoxy -->
+          <section class="manual-section" id="en-orthodoxy">
+            <div class="section-header">
+              <div class="section-icon purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg>
+              </div>
+              <h2>6. Orthodoxy &amp; Liturgical Calendar</h2>
+            </div>
+            <div class="section-body">
+              <p>"Simera" offers one of the most comprehensive digital references for the Eastern Orthodox ecclesiastical year.</p>
+
+              <h3>Name Days &amp; Synaxarion</h3>
+              <ul class="manual-list">
+                <li><strong>Name Day Search:</strong> Search any name (fixed and movable feasts) with phonetic tolerance.</li>
+                <li><strong>Recent Search History:</strong> Automatic local storage of recent search queries with one-tap quick-search chips.</li>
+                <li><strong>Saint Biographies:</strong> Detailed hagiography and historical synaxarion.</li>
+                <li><strong>Apolytikia &amp; Hymns:</strong> Liturgical troparia.</li>
+                <li><strong>Voice Narration for Synaxarion &amp; Hymns (Greek Text-to-Speech):</strong> Integrated Greek voice recitation with interactive audio playback controls (play, pause, stop), allowing independent text-to-speech reading for Saint biographies, Holy Relics, Apolytikia, Kontakia, and Megalynaria.</li>
+                <li><strong>Saint Icons &amp; Full Screen Zoom:</strong> High-resolution Byzantine icons (cached offline) featuring an interactive pinch-to-zoom viewer with double-tap zoom and panning gestures to explore hagiographical artwork.</li>
+                <li><strong>Monthly Agiologio Grid &amp; Feast Filters:</strong> In landscape orientation or on large tablets and foldables, the Agiologio automatically renders a 7-day calendar grid (Monday–Sunday) showing daily commemorated saints. In addition, the Agiologio search screen provides instant filters for Fixed and Movable feasts.</li>
+              </ul>
+
+              <h3>Name Etymology, Origins &amp; Identity (Name Details)</h3>
+              <p>Tapping on any name opens a rich encyclopedic detail sheet:</p>
+              <ul class="manual-list">
+                <li><strong>Linguistic Origin &amp; Etymology:</strong> In-depth root meaning (Greek, Hebrew, Latin, Slavic, etc., e.g., <em>"George = geo (earth) + ergon (work) &rarr; farmer"</em>, <em>"Irene = peace"</em>).</li>
+                <li><strong>Diminutives &amp; Variations:</strong> Associated male and female name variants and nicknames.</li>
+                <li><strong>Cross-Referenced Saints:</strong> Full directory of different saints sharing the same name commemorated on alternative dates throughout the ecclesiastical year.</li>
+              </ul>
+
+              <h3>Octoechos Tone of the Week &amp; Matins Gospels</h3>
+              <ul class="manual-list">
+                <li><strong>Tone of the Week:</strong> Automatic calculation of the active liturgical Tone according to the Orthodox <strong>Octoechos</strong> (Tones 1–4, Plagal 1–4, Grave Tone).</li>
+                <li><strong>Sunday Matins Resurrection Gospel:</strong> Exact identification of the Sunday Orthros Gospel pericope across the 11-week cycle.</li>
+              </ul>
+
+              <h3>Daily Liturgical Readings</h3>
+              <p>Epistle and Gospel pericopes prescribed by the Typikon for each day, translated into modern Greek using the respected ecclesiastical translation by <strong>Ioannis Kolitsaras</strong>, with font size adjustment and Greek text toggle.</p>
+              <p>A dedicated liturgical reference dialog provides context on calculation algorithms and refers to the official <strong>Diptychs of the Church of Greece</strong> and the publications of <strong>Apostoliki Diakonia</strong> for canonical precision.</p>
+
+              <h3>Fasting Guide (Nisteiodromio) &amp; Lenten Recipes</h3>
+              <p>Daily nutritional guidelines according to monastic rules (Strict fast / water only, oil &amp; wine permitted, fish allowed, dairy permitted, fast-free periods), accompanied by an optional <strong>Lenten Recipes</strong> pack accessible directly inside each fasting day's details.</p>
+
+              <h3>Old (Julian) Calendar</h3>
+              <p>Dedicated built-in module for tracking the <strong>Old (Julian) Calendar</strong> (-13 days), featuring 6 independent Hub card styles, linked Synaxarion, Liturgical Readings, and Contacts, a standalone home screen Widget, and separate notification toggles.</p>
+
+              <h3>Paschalion &amp; Byzantine Astronomical Cycles</h3>
+              <p>Automated calculation of Orthodox (Julian / Revised Julian) and Western / Catholic Easter for any year between 1950 and 2099, including the full cycle of movable feasts (Triodion, Great Lent, Holy Week, Ascension, Pentecost, All Saints).</p>
+              <ul class="manual-list">
+                <li><strong>Meat-Eating Days &amp; Apostles' Fast:</strong> Automatic determination of <em>Kreofagia</em> days (from Christmas to Meatfare Sunday) and the precise duration of the <em>Apostles' Fast</em>.</li>
+                <li><strong>Byzantine Astronomical Cycles:</strong> 
+                  <em>Solar Cycle</em> (28-year solar cycle), 
+                  <em>Lunar Metonic Cycle / Golden Number</em> (19-year lunar cycle), 
+                  <em>Epact (Moon Foundation / Σελήνης Θεμέλιον)</em>, 
+                  <em>Indiction</em> (15-year imperial cycle), and 
+                  <em>Anno Mundi / Creation Year</em> based on the Byzantine calendar era (Gregorian Year + 5508).
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 7. Utilities -->
+          <section class="manual-section" id="en-utilities">
+            <div class="section-header">
+              <div class="section-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <h2>7. Utilities &amp; Knowledge</h2>
+            </div>
+            <div class="section-body">
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Holidays, Long Weekends &amp; Custom Days Off</b>
+                  <span>Official public and religious holidays for Greece &amp; Cyprus, 3-day/4-day bridge weekend detector, plus support for user-defined regional patron saints or personal company days off.</span>
+                </div>
+                <div class="feature-card">
+                  <b>On This Day (San Simera)</b>
+                  <span>Historical events, births, and deaths across world and Hellenic history.</span>
+                </div>
+                <div class="feature-card">
+                  <b>World Days &amp; 21 Animated Easter Eggs</b>
+                  <span>International observances featuring <strong>21 reactive animations</strong> (Bee 🐝, Cat 🐱, Earth 🌍, Nature 🍃, Music 🎵, Book 📚, Pi π, Space 🚀, Star Wars ⚔️, Dog 🐶, Coffee/Tea ☕, Peace 🕊️, Happiness 😊, Art 🎨, Flower 🌸, Football ⚽, Basketball 🏀, Child 🧒, TV 📺 with retro static &amp; tap-to-fix signal) plus live simulation preview.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Day &amp; Age Calculator</b>
+                  <span>Compute exact distance between dates, net working days (excluding weekends &amp; GR/CY public holidays), add/subtract calendar or working days, and view exact age, birth weekday, birth moon phase, and 10,000-day life milestones.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Dedicated History &amp; Observance Search</b>
+                  <span>Specialized search engines with alphabetical sorting and Greek collator for instant filtering across historical events and world days.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Quotes of the Day</b>
+                  <span>600+ curated quotes from philosophers, authors, and Orthodox elders.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Sun &amp; Moon Calculations</b>
+                  <span>Precise sunrise, sunset, twilight, moon phase, lunar age, and zodiac signs.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Emergency Numbers in 8 Categories</b>
+                  <span>Comprehensive offline helpline directory organized into 8 categories: Emergency (112, 100, 166, 199, 108), Healthcare (poison control), Public Utilities, Transport, Social Support (10306, 1056), Telecoms &amp; Info, with filter chips and direct calling.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Daily Progress, Seasons &amp; DST</b>
+                  <span>Day count (e.g. 302/365), week number, toggle between <strong>Astronomical or Meteorological Seasons</strong> in settings, Equinox/Solstice effects, Daylight Saving Time tracking, and 5 visual styles.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Weather Engine, Units &amp; Simulation</b>
+                  <span>Hourly precipitation (mm &amp; %), Beaufort wind scale (0–12), UV Index, switch between <strong>Metric</strong> (°C, km/h, mm, hPa) and <strong>Imperial</strong> (°F, mph, in, inHg) units, multi-model selection (ECMWF, DWD, Météo-France, NOAA, or Best Match), and interactive simulation for 17 phenomena.</span>
+                </div>
+              </div>
+
+              <h3 style="margin-top: 2rem;">In-depth Astronomical &amp; Environmental Data</h3>
+              <p>The <strong>Sun &amp; Moon</strong> module integrates scientific celestial algorithms, delivering observatory-grade accuracy 100% offline:</p>
+              
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>3 Twilight Phases</b>
+                  <span>Accurate start/end times for <em>Civil</em> (Sun down to -6°), <em>Nautical</em> (-6° to -12°), and <em>Astronomical</em> twilight (-12° to -18° for total darkness and stargazing).</span>
+                </div>
+                <div class="feature-card">
+                  <b>Golden &amp; Blue Hours</b>
+                  <span>Precise morning and evening photography windows: warm golden hour light and deep azure blue hour hues.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Solar Noon &amp; Altitude Trajectory</b>
+                  <span>Exact Solar Noon zenith, day/night length calculations, daily minute delta, and an interactive celestial altitude curve.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Moon Phases &amp; Illumination %</b>
+                  <span>Accurate disk luminosity percentage with realistic visual rendering, plus Supermoon indicator.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Monthly Lunar Calendar</b>
+                  <span>Interactive monthly bottom sheet calendar showcasing the full month's lunar phases and disk illumination percentages day by day.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Lunar Age &amp; Upcoming Quarters</b>
+                  <span>Moon age in days across the 29.5-day synodic cycle, orbital tilt, and exact timestamps for upcoming New Moon, First Quarter, Full Moon, and Last Quarter.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Earth-Moon Distance &amp; Zodiac Signs</b>
+                  <span>Real-time distance in kilometers and precise astronomical zodiac constellation tracking for both the Sun and Moon.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Meteor Streams &amp; Eclipse Visualization</b>
+                  <span>Automatic tracking of active meteor streams (Perseids, Geminids, Lyrids, etc.) with peak intensity indicators, plus interactive eclipse visualization with eclipse type, maximum coverage, and peak timestamps.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Equinoxes &amp; Solstices</b>
+                  <span>Spring/Autumn Equinox and Summer/Winter Solstice countdowns with real-time seasonal progression percentage.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. Notifications -->
+          <section class="manual-section" id="en-notifications">
+            <div class="section-header">
+              <div class="section-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+              <h2>8. Notifications &amp; Reminders</h2>
+            </div>
+            <div class="section-body">
+              <p>Reliable scheduled alerts ensure you never miss celebrating loved ones.</p>
+              <h3>Alert Types &amp; Advanced Controls</h3>
+              <ul class="manual-list">
+                <li><strong>Morning Daily Nameday Notification:</strong> Overview of major celebrating names.</li>
+                <li><strong>Contact Celebration Reminders:</strong> Direct notification when contacts in your phone book celebrate.</li>
+                <li><strong>Sticky Toggle Pin Action:</strong> Tap the Pin action directly inside the Android status bar notification to keep it persistently visible until dismissed.</li>
+                <li><strong>Next-Day 7:00 PM Heads-Up:</strong> Optional evening advance notice to prepare wishes and calls ahead of time.</li>
+                <li><strong>Smart Channel Grouping:</strong> Distinct notification channels for namedays, birthdays, and anniversaries.</li>
+                <li><strong>Automatic Reboot Restoration &amp; Missed-Alert Catch-Up:</strong> Monitors device reboots, timezone changes, and app updates, backed by a <em>WorkManager Catch-Up</em> safety worker that delivers notifications delayed by aggressive battery saving.</li>
+                <li><strong>Old Calendar Alerts &amp; Notification Log:</strong> Independent toggles for Old (Julian) calendar feasts plus an in-app <em>Notification Log</em> with copy and clear actions.</li>
+                <li><strong>Timing &amp; Sounds:</strong> Customizable alert hours (e.g. 09:00 AM), ringtones, and vibration patterns.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 9. Widgets -->
+          <section class="manual-section" id="en-widgets">
+            <div class="section-header">
+              <div class="section-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/></svg>
+              </div>
+              <h2>9. Home Screen Widgets</h2>
+            </div>
+            <div class="section-body">
+              <p><strong>10 modern Material You widgets</strong> built with Jetpack Glance that harmonize with your device theme, each featuring its own configuration screen (light/dark colors, alpha opacity, font scale, and 1-tap app open vs popovers):</p>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>1. Saint Image with Synaxarion</b>
+                  <span>Comprehensive daily dashboard with date, celebrating names, weather snippet, fasting rule, and Saint icon.</span>
+                </div>
+                <div class="feature-card">
+                  <b>2. Monthly Calendar Widget</b>
+                  <span>Full month calendar highlighting public holidays and scheduled events.</span>
+                </div>
+                <div class="feature-card">
+                  <b>3. Calendar &amp; Meteogram (4x3)</b>
+                  <span>Desk calendar aesthetic on your home screen with integrated weather and manual weather refresh action.</span>
+                </div>
+                <div class="feature-card">
+                  <b>4. Contacts &amp; Feasts Widget</b>
+                  <span>Interactive list of today's and upcoming celebrating friends with direct call/message shortcuts.</span>
+                </div>
+                <div class="feature-card">
+                  <b>5. Saint Icon Widget</b>
+                  <span>Daily Byzantine iconography of the commemorating saint.</span>
+                </div>
+                <div class="feature-card">
+                  <b>6. Fasting Widget</b>
+                  <span>Dedicated compact badge displaying the day's dietary rule (oil, wine, fish, fast-free).</span>
+                </div>
+                <div class="feature-card">
+                  <b>7. Counters &amp; Progress Widget</b>
+                  <span>Day of year (e.g. 302/365), days remaining, week number, and seasonal progress percentage.</span>
+                </div>
+                <div class="feature-card">
+                  <b>8. Seasonal Background Widget</b>
+                  <span>Aesthetic customizable widget featuring changing seasonal landscape artwork.</span>
+                </div>
+                <div class="feature-card">
+                  <b>9. Today's Namedays Widget</b>
+                  <span>Compact widget dedicated exclusively to displaying today's celebrating names.</span>
+                </div>
+                <div class="feature-card">
+                  <b>10. Daily Stats Overview Widget</b>
+                  <span>Progress rings and key metrics for day, week, month, season, and year completion.</span>
+                </div>
+              </div>
+
+              <h3>Precision Midnight Refresh</h3>
+              <p>All home screen widgets update automatically at exactly <strong>00:00:01</strong> midnight via an instantaneous wake mechanism. This event-driven approach requires zero continuous background services, ensuring <strong>0% overnight battery drain</strong>.</p>
+
+              <h3>Interactive Frosted Glass Blur Popovers</h3>
+              <p>Tapping interactive widget elements launches an instant lightweight popover with background blur (Frosted Glass Blur on Android 12+), presenting immediate contextual details without needing to open the full app.</p>
+
+              <h3>Instant Real-Time Widget Refresh</h3>
+              <p>Widgets are updated not only at 00:00:01 midnight, but also instantly whenever a contact or calendar event is added, modified, or deleted on your device via real-time change detection.</p>
+            </div>
+          </section>
+
+          <!-- 10. Customization -->
+          <section class="manual-section" id="en-customization">
+            <div class="section-header">
+              <div class="section-icon purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </div>
+              <h2>10. Dynamic Features &amp; Settings</h2>
+            </div>
+            <div class="section-body">
+              <h3>Modular Architecture (21 Dynamic Features)</h3>
+              <p>Keep the app footprint minimal across <strong>21 modular features</strong> (built-in and optional downloadable packs) managed from the <em>"Features"</em> catalog:</p>
+              <ul class="manual-list">
+                <li><strong>Orthodoxy &amp; Knowledge:</strong> Saint Icons, Synaxarion, Liturgical Readings, <strong>Old Calendar</strong>, <strong>Lenten Recipes</strong>, On This Day, Quotes, World Days, Public Holidays &amp; Emergency Phones.</li>
+                <li><strong>Contacts, Calendar &amp; Utilities:</strong> Contacts &amp; Wishes, WishBack Reciprocity, Device Calendar, Weather, Sun &amp; Moon, <strong>Day &amp; Age Calculator</strong>, and additional dashboard modules.</li>
+              </ul>
+
+              <h3>Advanced Display, Fonts, Icons &amp; Performance</h3>
+              <ul class="manual-list">
+                <li><strong>Light / Dark Theme &amp; OLED Pitch Black:</strong> System-adaptive or pure black background for AMOLED battery saving.</li>
+                <li><strong>7 Fonts &amp; Scale (0.8x – 1.4x):</strong> Choose between <em>System Default, Inter, Plus Jakarta Sans, GFS Didot, Open Sans, Carlito</em>, and <em>Fira Code</em> with live scale preview, corner radius shapes, component styles, custom hex colors/backgrounds, and haptic feedback toggle.</li>
+                <li><strong>6 Adaptive Launcher Icons:</strong> Auto, Light, Dark, plus the Byzantine series: <strong>Byzantine Auto, Byzantine Light</strong>, and <strong>Byzantine Dark</strong>.</li>
+                <li><strong>Lite Mode &amp; Visual Effects:</strong> <em>Lite Mode</em> (Auto / Enabled / Disabled), scrolling blur and Hub card-swipe blur toggles, app message position (Top/Bottom), Customize Hub button visibility, and single/double-tap back exit.</li>
+              </ul>
+
+              <h3>Per-Card Dashboard Customization</h3>
+              <p>Through <em>Settings &rarr; Customize Hub Layout</em> (or each card's quick menu), independently adjust the visual style of every dashboard card:</p>
+              <ul class="manual-list">
+                <li><strong>Date Card (6 Styles):</strong> Editorial Typography, Desk Calendar, Modern Minimal, Retro Flip Board, Compact Banner &amp; Modern Widget.</li>
+                <li><strong>Weather Card (6 Styles &amp; 3 Modes):</strong> Temperature Curve, Quad Timeline, Expanded Dashboard, Compact Strip, Bar Chart &amp; Atmospheric Weather (Realistic, Theme Sync, or Adaptive Mood).</li>
+                <li><strong>Sun &amp; Moon (6 Styles) &amp; Daily Stats (5 Styles):</strong> Including the <em>24h Solar Dial</em> and <em>Concentric Rings</em>.</li>
+                <li><strong>Old Calendar (6 Styles), Nameday, Contact, Event, Quote &amp; World Day Cards.</strong></li>
+                <li><strong>Saint Icon Display Mode (4 Options):</strong> Standalone card, Hero Header at top, Agiologio only, or hidden.</li>
+              </ul>
+
+              <h3>Updates, Changelog &amp; Companion Apps</h3>
+              <p>Supports native Google Play In-App Updates as well as official distribution via <strong>GitHub Releases</strong>. Under <em>Settings &rarr; More / About</em>, view the built-in <strong>Changelog</strong>, re-launch the <strong>App Guide</strong>, or discover companion apps (<em>OrthoRadio</em>, <em>Komboskini</em>, <em>Small Compline</em>).</p>
+
+              <h3>In-App Settings Search Index</h3>
+              <p>Quickly locate any preference using the built-in search index. Type keywords in Greek or English (e.g., "dark", "alarm", "vibrate", "battery") to jump straight to the exact configuration switch without navigating through nested menus.</p>
+
+              <h3>App Behavior, Units &amp; Time Format</h3>
+              <ul class="manual-list">
+                <li><strong>Startup Tab:</strong> Choose which screen opens upon app launch (Hub dashboard, Contacts, or Device Calendar).</li>
+                <li><strong>Time Format, Units &amp; Seasons:</strong> Switch between 24h / 12h clock, Metric / Imperial weather units, and Astronomical / Meteorological seasons.</li>
+              </ul>
+
+              <h3>Selective Backup Preview &amp; Device Transfer</h3>
+              <p>Export all databases, preferences, notes, layout orders, and contact mappings into a single compressed ZIP archive. Restoring opens a <strong>Backup Preview dialog</strong> where you can selectively restore <em>Databases</em>, <em>Preferences</em>, or both, with automatic prompts to install any missing dynamic features:</p>
+              
+              <div class="step-list">
+                <div class="step-item">
+                  <div class="step-num">1</div>
+                  <div class="step-content">
+                    <b>Create Backup (Export)</b>
+                    <p>Go to <em>Settings &rarr; Backup &amp; Restore &rarr; Create Backup</em>. Choose where to save the ZIP file (Documents or directly to Google Drive).</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">2</div>
+                  <div class="step-content">
+                    <b>Transfer File</b>
+                    <p>Send the ZIP file to your new device via cloud drive, email, or USB cable.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">3</div>
+                  <div class="step-content">
+                    <b>Restore Backup (Import)</b>
+                    <p>On your new device, open "Simera", navigate to <em>Settings &rarr; Backup &amp; Restore &rarr; Restore Backup</em>, and pick the ZIP file. Everything is restored instantly.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 11. Troubleshooting -->
+          <section class="manual-section" id="en-troubleshooting">
+            <div class="section-header">
+              <div class="section-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <h2>11. Reliability, Battery &amp; Troubleshooting</h2>
+            </div>
+            <div class="section-body">
+              <p>On modern Android smartphones, manufacturers implement strict power-saving policies that may kill background tasks, causing delayed morning notifications or preventing home screen widgets from updating at midnight.</p>
+
+              <h3>App Health Check &amp; Diagnostic Logs</h3>
+              <p>"Simera" includes a built-in diagnostic screen: head over to <em>Settings &rarr; App Status</em> (or tap the status diagnostic icon). A clear checklist with green badges confirms whether all permissions and battery allowances are operating properly, alongside built-in <strong>Notification Log</strong>, <strong>Widget Log</strong>, and <strong>Crash Log</strong> viewers for easy troubleshooting and copying.</p>
+
+              <h3>Battery Settings by Manufacturer (2026 Update):</h3>
+              <div class="feature-grid">
+                <div class="feature-card">
+                  <b>Xiaomi / POCO / Redmi (HyperOS &amp; MIUI)</b>
+                  <span>1. <em>Settings &rarr; Apps &rarr; Manage apps &rarr; Simera &rarr; Battery Saver:</em> Choose <strong>"No restrictions"</strong>.<br>2. Enable <strong>"Autostart"</strong> and secondary launch.<br>3. In the Recent Apps screen, lock the app with the <strong>padlock</strong> icon.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Samsung (One UI 6 &amp; 7)</b>
+                  <span>1. <em>Settings &rarr; Apps &rarr; Simera &rarr; Battery:</em> Select <strong>"Unrestricted"</strong>.<br>2. <em>Device Care &rarr; Battery &rarr; Background usage limits &rarr; Never sleeping apps:</em> Add "Simera".<br>3. In Recent Apps, tap the app icon and choose <strong>"Lock this app"</strong>.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Huawei / Honor (EMUI / HarmonyOS / MagicOS)</b>
+                  <span>1. <em>Settings &rarr; Battery &rarr; App launch &rarr; Simera:</em> Set to <strong>"Manage manually"</strong> and toggle: <em>Auto-launch</em>, <em>Secondary launch</em>, and <em>Run in background</em>.<br>2. <em>Special access &rarr; Battery optimization:</em> Set to <strong>"Don't optimize"</strong>.</span>
+                </div>
+                <div class="feature-card">
+                  <b>OnePlus / OPPO / Realme (OxygenOS / ColorOS)</b>
+                  <span>1. <em>Settings &rarr; Apps &rarr; Manage apps &rarr; Simera &rarr; Battery usage:</em> Enable <strong>"Allow background activity"</strong> and <strong>"Allow auto-launch"</strong>.<br>2. <em>More battery settings:</em> Set to <strong>"Don't optimize"</strong>.</span>
+                </div>
+                <div class="feature-card">
+                  <b>Google Pixel / Motorola / Sony (Stock Android)</b>
+                  <span>1. <em>Settings &rarr; Apps &rarr; All apps &rarr; Simera &rarr; App battery usage:</em> Select <strong>"Unrestricted"</strong>.<br>2. This prevents the system from deferring midnight alarms under <em>Adaptive Battery</em>.</span>
+                </div>
+              </div>
+
+              <h3>Precise Timing &amp; Alarms Permission</h3>
+              <p>On modern Android versions, ensure the <strong>"Alarms &amp; Reminders"</strong> permission is granted so your morning celebration notification triggers at the exact second, and home screen widgets flip to the next day at exactly 00:00 midnight without delay.</p>
+
+              <h3>Troubleshooting Frozen Widgets (Detailed Guide)</h3>
+              <p>On modern Android, home screen widgets are host views rendered by the launcher. If a widget stops updating date or names past midnight:</p>
+              <ul class="manual-list">
+                <li><strong>One-Tap Instant Force Refresh:</strong> Tapping any part of the widget opens the app. Launching the app automatically commands the system to <em>force-reload all active widgets</em>, updating date, celebrations, and weather data instantly.</li>
+                <li><strong>Verify Battery Optimization:</strong> If widgets freeze repeatedly every midnight, follow the manufacturer-specific instructions above to grant unrestricted background battery status.</li>
+                <li><strong>Remove and Re-add Widget:</strong> If you altered system font size, display scaling, or dark/light theme, your home screen launcher might hold stale layout measurements. Long-press the widget, drag it to "Remove", and add it back to the home screen.</li>
+                <li><strong>System-wide Battery Saver Mode:</strong> When your device battery drops below 20% and the system battery saver engages, Android suspends third-party widget updates to conserve energy. Charging your device restores automatic updates.</li>
+                <li><strong>Launcher Restart:</strong> Occasionally, the launcher retains a cached frozen snapshot after system updates. A quick device reboot completely restores real-time widget communications.</li>
+                <li><strong>Syncing New Contacts &amp; Events:</strong> If you recently added a contact or calendar entry and it hasn't reflected on the widget, open "Simera" for 2 seconds to synchronize device database changes.</li>
+              </ul>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Σήμερα</span>
+      <div class="footer-links">
+        <a href="../" id="footer-home">Αρχική</a>
+        <a href="../Manual/" id="footer-manual">Οδηγός Χρήσης</a>
+        <a href="../FAQ/" id="footer-faq">Συχνές Ερωτήσεις (FAQ)</a>
+        <a href="../Privacy/" id="footer-privacy">Πολιτική Απορρήτου</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('content-el').style.display = lang === 'el' ? 'block' : 'none';
+      document.getElementById('content-en').style.display = lang === 'en' ? 'block' : 'none';
+      document.getElementById('switcher').setAttribute('data-lang', lang);
+      document.documentElement.lang = lang;
+      
+      const navHome = document.getElementById('nav-home');
+      const footerHome = document.getElementById('footer-home');
+      const navManual = document.getElementById('nav-manual');
+      const footerManual = document.getElementById('footer-manual');
+      const navPrivacy = document.getElementById('nav-privacy');
+      const footerPrivacy = document.getElementById('footer-privacy');
+      const footerFaq = document.getElementById('footer-faq');
+
+      if (navHome) navHome.textContent = lang === 'el' ? 'Αρχική' : 'Home';
+      if (footerHome) footerHome.textContent = lang === 'el' ? 'Αρχική' : 'Home';
+      if (navManual) navManual.textContent = lang === 'el' ? 'Οδηγός Χρήσης' : 'User Manual';
+      if (footerManual) footerManual.textContent = lang === 'el' ? 'Οδηγός Χρήσης' : 'User Manual';
+      if (navPrivacy) navPrivacy.textContent = lang === 'el' ? 'Απόρρητο' : 'Privacy';
+      if (footerPrivacy) footerPrivacy.textContent = lang === 'el' ? 'Πολιτική Απορρήτου' : 'Privacy Policy';
+      if (footerFaq) footerFaq.textContent = lang === 'el' ? 'Συχνές Ερωτήσεις (FAQ)' : 'FAQ';
+
+      ['el', 'en'].forEach(function (l) {
+        var b = document.getElementById('btn-' + l);
+        b.classList.toggle('active', l === lang);
+        b.setAttribute('aria-pressed', l === lang);
+      });
+    }
+
+    function filterManual(lang) {
+      const input = document.getElementById('manual-search-' + lang);
+      const query = input.value.trim().toLowerCase();
+      const container = document.getElementById('manual-sections-' + lang);
+      const sections = container.querySelectorAll('.manual-section');
+
+      sections.forEach(function (sec) {
+        const text = sec.textContent.toLowerCase();
+        sec.style.display = text.includes(query) ? 'block' : 'none';
+      });
+    }
+
+    // Dynamic TOC highlighting on scroll
+    (function () {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            document.querySelectorAll('.toc-link').forEach(link => {
+              const href = link.getAttribute('href');
+              link.classList.toggle('active', href === '#' + id);
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+
+      document.querySelectorAll('.manual-section').forEach(sec => observer.observe(sec));
+    })();
+  </script>
+</body>
+</html>

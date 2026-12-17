@@ -181,6 +181,7 @@
       <div class="nav-right">
         <div class="nav-links">
           <a href="../" class="nav-link" id="nav-home">Αρχική</a>
+          <a href="../Manual/" class="nav-link" id="nav-manual">Οδηγός Χρήσης</a>
           <a href="../FAQ/" class="nav-link" id="nav-faq">FAQ</a>
           <a href="../Privacy/" class="nav-link active" id="nav-privacy">Απόρρητο</a>
         </div>
@@ -352,6 +353,7 @@
       <span>© 2026 Σήμερα</span>
       <div class="footer-links">
         <a href="../" id="footer-home">Αρχική</a>
+        <a href="../Manual/" id="footer-manual">Οδηγός Χρήσης</a>
         <a href="../FAQ/" id="footer-faq">Συχνές Ερωτήσεις (FAQ)</a>
         <a href="../Privacy/" id="footer-privacy">Πολιτική Απορρήτου</a>
       </div>
@@ -367,12 +369,16 @@
       
       const navHome = document.getElementById('nav-home');
       const footerHome = document.getElementById('footer-home');
+      const navManual = document.getElementById('nav-manual');
+      const footerManual = document.getElementById('footer-manual');
       const navPrivacy = document.getElementById('nav-privacy');
       const footerPrivacy = document.getElementById('footer-privacy');
       const footerFaq = document.getElementById('footer-faq');
 
       if (navHome) navHome.textContent = lang === 'el' ? 'Αρχική' : 'Home';
       if (footerHome) footerHome.textContent = lang === 'el' ? 'Αρχική' : 'Home';
+      if (navManual) navManual.textContent = lang === 'el' ? 'Οδηγός Χρήσης' : 'User Manual';
+      if (footerManual) footerManual.textContent = lang === 'el' ? 'Οδηγός Χρήσης' : 'User Manual';
       if (navPrivacy) navPrivacy.textContent = lang === 'el' ? 'Απόρρητο' : 'Privacy';
       if (footerPrivacy) footerPrivacy.textContent = lang === 'el' ? 'Πολιτική Απορρήτου' : 'Privacy Policy';
       if (footerFaq) footerFaq.textContent = lang === 'el' ? 'Συχνές Ερωτήσεις (FAQ)' : 'FAQ';

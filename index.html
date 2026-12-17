@@ -71,10 +71,45 @@
     nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; position: relative; }
     .brand { display: flex; align-items: center; gap: .6rem; font: 700 1.15rem "Manrope", sans-serif; letter-spacing: -.02em; text-decoration: none; color: var(--text); }
     .brand img { width: 36px; height: 36px; border-radius: 10px; display: block; }
+    .nav-right { display: flex; align-items: center; gap: 1.25rem; }
     .nav-links { display: flex; align-items: center; gap: 1.25rem; }
     .nav-link { color: var(--muted); text-decoration: none; font-size: .95rem; font-weight: 500; transition: color .2s; }
     .nav-link:hover, .nav-link.active { color: var(--text); }
     .nav-link.active { font-weight: 600; }
+
+    /* Lang Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      position: relative;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 8px rgba(18,23,43,.04);
+    }
+    .lang-switcher button {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font: 600 0.78rem/1 "Inter", sans-serif;
+      transition: color 0.2s ease;
+    }
+    .lang-switcher button.active { color: var(--text); }
+    .lang-switcher .thumb {
+      position: absolute;
+      top: 3px; bottom: 3px; left: 3px;
+      width: calc(50% - 3px);
+      background: var(--sun-soft);
+      border: 1px solid rgba(255, 152, 0, 0.25);
+      border-radius: 999px;
+      transition: transform 0.25s cubic-bezier(0.3, 0.8, 0.3, 1);
+    }
+    .lang-switcher[data-lang="en"] .thumb { transform: translateX(100%); }
 
     /* Hamburger */
     .nav-toggle {
@@ -171,16 +206,33 @@
 
     .sub { font-size: 1.2rem; color: var(--muted); max-width: 30em; margin: 1.4rem 0 2rem; }
     .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-    .play svg { width: 26px; height: 26px; }
-    .play small { display: block; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; opacity: .8; line-height: 1.2; }
-    .play b { font-size: 1.05rem; font-weight: 600; line-height: 1.2; }
-    .play { display: inline-flex; align-items: center; gap: .8rem; padding: .75rem 1.4rem .75rem 1.1rem; border-radius: 14px; background: var(--text); color: var(--bg); opacity: .55; cursor: not-allowed; user-select: none; }
+    .play, .github-btn, .beta-btn { display: inline-flex; align-items: center; gap: .8rem; padding: .75rem 1.4rem .75rem 1.1rem; border-radius: 14px; text-decoration: none; user-select: none; }
+    .play svg, .github-btn svg, .beta-btn svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .play small, .github-btn small, .beta-btn small { display: block; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; opacity: .8; line-height: 1.2; }
+    .play b, .github-btn b, .beta-btn b { font-size: 1.05rem; font-weight: 600; line-height: 1.2; }
+    .play { background: var(--text); color: var(--bg); opacity: .55; cursor: not-allowed; }
+    .github-btn { background: var(--card); color: var(--text); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(18,23,43,.06); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .github-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -6px rgba(18,23,43,.18); border-color: var(--blue); }
+    .github-btn:active { transform: translateY(0); }
+    .beta-btn { background: linear-gradient(135deg, #ff9500 0%, #e65100 100%); color: #ffffff; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 6px 18px -4px rgba(230, 81, 0, .4); transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+    .beta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -6px rgba(230, 81, 0, .5); filter: brightness(1.04); }
+    .beta-btn:active { transform: translateY(0); }
+    .band .beta-btn { background: #12172b; color: #ffffff; border-color: rgba(255,255,255,.15); box-shadow: 0 8px 20px -6px rgba(18,23,43,.45); }
+    .band .beta-btn:hover { box-shadow: 0 12px 28px -6px rgba(18,23,43,.6); }
+    @media (prefers-color-scheme: dark) {
+      .github-btn { box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+      .github-btn:hover { box-shadow: 0 10px 24px -6px rgba(0,0,0,.6); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .github-btn, .beta-btn { transition: none; }
+      .github-btn:hover, .beta-btn:hover { transform: none; }
+    }
     .soon b { color: var(--sun); }
 
     /* Phone */
     .stage { position: relative; display: grid; place-items: center; min-height: 460px; }
-    .orb { position: absolute; width: min(400px, 90%); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(160deg,#f8b93a,#e8800c); box-shadow: 0 0 0 40px rgba(255,166,43,.12), 0 0 0 90px rgba(255,166,43,.07); }
-    .phone { position: relative; width: 236px; aspect-ratio: 9/18.5; border-radius: 38px; padding: 9px; background: #0d1226; box-shadow: var(--shadow); transform: rotate(4deg); }
+    .orb { position: absolute; width: min(400px, 90%); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(160deg,#f8b93a,#e8800c); box-shadow: 0 0 0 40px rgba(255,166,43,.12), 0 0 0 90px rgba(255,166,43,.07); transition: transform .75s cubic-bezier(.22, 1, .36, 1), box-shadow .75s cubic-bezier(.22, 1, .36, 1); }
+    .phone { position: relative; width: 236px; aspect-ratio: 9/18.5; border-radius: 38px; padding: 9px; background: #0d1226; box-shadow: var(--shadow); transform: rotate(4deg); transition: scale .65s cubic-bezier(.22, 1, .36, 1), rotate .65s cubic-bezier(.22, 1, .36, 1), box-shadow .65s ease; }
     .screen { position: relative; height: 100%; border-radius: 30px; overflow: hidden; background: #f09a05; }
     .screen::before { content: ""; position: absolute; top: 9px; left: 50%; width: 62px; height: 16px; margin-left: -31px; border-radius: 999px; background: #0d1226; z-index: 2; }
     .screen img { position: absolute; left: 0; top: 42%; width: 100%; transform: translateY(-50%); }
@@ -288,8 +340,10 @@
 
     /* Screenshots */
     .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
-    .shot { aspect-ratio: 9/16; border-radius: 28px; border: 2px dashed var(--line); background: var(--blue-soft); display: grid; place-items: center; text-align: center; color: var(--muted); font-size: .9rem; padding: 1rem; }
+    .shot { aspect-ratio: 1080/2354; border-radius: 28px; border: 1px solid var(--line); background: #000; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: .9rem; padding: 0; overflow: hidden; box-shadow: var(--shadow); }
     .shot b { display: block; font: 700 1.15rem "Manrope", sans-serif; letter-spacing: -.02em; color: var(--text); margin-bottom: .2rem; }
+    .shot-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .shot-placeholder { display: none; }
 
     /* FAQ */
     .faq-list { display: flex; flex-direction: column; gap: .9rem; max-width: 760px; }
@@ -324,8 +378,17 @@
     .band { border-radius: 32px; padding: clamp(2rem, 6vw, 4rem); text-align: center; color: #3a1700; background: linear-gradient(160deg,#f8b93a 0%,#f29b0b 50%,#e8800c 100%); position: relative; overflow: hidden; }
     .band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: #1f4e79; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
     .band h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin-bottom: .8rem; }
-    .band p { max-width: 30em; margin: 0 auto 1.5rem; opacity: .85; }
-    .band .play { margin: 0 auto 2rem; }
+    .band p { max-width: 34em; margin: 0 auto 1.5rem; opacity: .9; }
+    .band .cta { justify-content: center; margin: 0 auto 1.5rem; }
+    .beta-steps {
+      max-width: 36rem; margin: 0 auto 1.75rem; padding: 1.1rem 1.35rem;
+      border-radius: 20px; background: rgba(255, 255, 255, .32);
+      border: 1px solid rgba(58, 23, 0, .14); text-align: left;
+      font-size: .92rem; line-height: 1.55; position: relative; z-index: 1;
+    }
+    .beta-steps ol { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: .45rem; }
+    .beta-steps a { color: #1f4e79; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .beta-steps a:hover { color: #0b1024; }
     footer { padding: 2.5rem 0 3rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; color: var(--muted); font-size: .9rem; }
     footer a { color: var(--blue); text-decoration: none; font-weight: 500; }
     footer a:hover { text-decoration: underline; }
@@ -347,7 +410,7 @@
       .ticker-chip .c-ico { width: 22px; height: 22px; border-radius: 6px; }
       .ticker-chip .c-ico svg { width: 12px; height: 12px; }
       .grid, .shots { grid-template-columns: 1fr; }
-      .shot { aspect-ratio: 16/9; }
+      .shots { max-width: 340px; margin-inline: auto; }
     }
     @media (max-width: 480px) {
       .stage { min-height: 250px; }
@@ -356,6 +419,8 @@
     }
     @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
       .phone { animation: bob 6s ease-in-out infinite; }
+      .phone:hover { scale: 1.05; rotate: -3deg; box-shadow: 0 32px 64px -18px rgba(242, 155, 11, .45), var(--shadow); }
+      .stage:has(.phone:hover) .orb { transform: scale(1.07); box-shadow: 0 0 0 58px rgba(255,166,43,.2), 0 0 0 128px rgba(255,166,43,.12); }
       .float.a { animation: floatA 5s ease-in-out infinite; }
       .float.b { animation: floatB 5.5s ease-in-out infinite .6s; }
       @keyframes bob { 50% { transform: rotate(4deg) translateY(-12px); } }
@@ -368,14 +433,22 @@
   <div class="nav-wrap">
     <div class="wrap">
       <nav>
-      <a class="brand" href="#"><img src="icon.png" alt="" width="36" height="36" />Σήμερα</a>
-      <button class="nav-toggle" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="nav-links" id="nav-links">
-        <a href="#" class="nav-link active">Αρχική</a>
-        <a href="FAQ/" class="nav-link">FAQ</a>
-        <a href="Privacy/" class="nav-link">Απόρρητο</a>
+      <a class="brand" href="#"><img src="icon.png" alt="" width="36" height="36" /><span data-i="brand">Σήμερα</span></a>
+      <div class="nav-right">
+        <div class="nav-links" id="nav-links">
+          <a href="#" class="nav-link active" data-i="nav_home">Αρχική</a>
+          <a href="Manual/" class="nav-link" data-i="nav_manual">Οδηγός Χρήσης</a>
+          <a href="FAQ/" class="nav-link" data-i="nav_faq">FAQ</a>
+          <a href="Privacy/" class="nav-link" data-i="nav_privacy">Απόρρητο</a>
+        </div>
+        <div class="lang-switcher" id="switcher" data-lang="el" role="group" aria-label="Language">
+          <span class="thumb" aria-hidden="true"></span>
+          <button id="btn-el" type="button" class="active" aria-pressed="true" onclick="setLang('el')">EL</button>
+          <button id="btn-en" type="button" aria-pressed="false" onclick="setLang('en')">EN</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-label="Άνοιγμα μενού" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
       </div>
       </nav>
     </div>
@@ -384,64 +457,72 @@
   <header class="hero">
     <div class="wrap">
       <div>
-        <h1><span class="lead-text">Το εορτολόγιο του αύριο...</span> <span class="brand-highlight">Σήμερα</span></h1>
+        <h1><span class="lead-text" data-i="hero_lead">Το εορτολόγιο του αύριο...</span> <span class="brand-highlight" data-i="brand">Σήμερα</span></h1>
         <p class="sub" data-i="sub">Όλα όσα χρειάζεσαι για τη μέρα σου — offline, δωρεάν, χωρίς ίχνος διαφήμισης.</p>
         <div class="cta">
+          <a class="beta-btn" href="https://groups.google.com/g/simera-beta-testers" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span><small data-i="get_beta">Συμμετοχή σε</small><b data-i="beta_label">Closed Beta</b></span>
+          </a>
+          <a class="github-btn" href="https://github.com/DMCode9/Simera/releases" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            <span><small data-i="get_gh">Λήψη από</small><b>GitHub</b></span>
+          </a>
           <div class="play" role="button" aria-disabled="true" tabindex="-1">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.6.8 1 .5l16-9.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5z"/></svg>
             <span><small data-i="get">Διαθέσιμο στο</small><b>Google Play</b></span>
           </div>
-          <span class="soon"><b data-i="soon">Έρχεται σύντομα.</b> <span data-i="soon2">Η εφαρμογή βρίσκεται σε φάση δοκιμών.</span></span>
+          <span class="soon"><b data-i="soon">Κλειστή Beta σε εξέλιξη.</b> <span data-i="soon2">Σταδιακή διάθεση στο Google Play μέσω του Google Group.</span></span>
         </div>
       </div>
       <div class="stage" aria-hidden="true">
         <div class="orb"></div>
         <div class="phone"><div class="screen"><img src="icon.png" alt="" /><div class="t" id="liveDate">Σήμερα</div></div></div>
-        <div class="float a" data-i="f1"><span class="tag">ΔΩΡΕΑΝ</span><span>για πάντα</span></div>
-        <div class="float b" data-i="f2"><span class="tag">ΜΗΔΕΝ</span><span>Διαφημίσεις & Trackers</span></div>
+        <div class="float a"><span class="tag" data-i="f1_tag">ΔΩΡΕΑΝ</span><span data-i="f1_text">για πάντα</span></div>
+        <div class="float b"><span class="tag" data-i="f2_tag">ΜΗΔΕΝ</span><span data-i="f2_text">Διαφημίσεις & Trackers</span></div>
       </div>
     </div>
   </header>
 
   <main>
     <div class="wrap">
-      <div class="ticker-strip" aria-label="Χαρακτηριστικά της εφαρμογής">
+      <div class="ticker-strip" id="tickerStrip" aria-label="Χαρακτηριστικά της εφαρμογής">
         <div class="ticker-track">
           <div class="ticker-group">
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>Εορτολόγιο</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg></span>Αγιολόγιο</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>Ονομαστικές εορτές</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></span>Γενέθλια</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>Επέτειοι</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0-10 10h20A10 10 0 0 0 12 2z"/><path d="M12 12v7a2 2 0 0 0 4 0"/></svg></span>Αργίες</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span>Σημειωματάριο</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Βίοι Αγίων</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>Εικόνες Αγίων</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg></span>Σαν σήμερα</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>Παγκόσμιες ημέρες</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Αποφθέγματα</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6s-7.56-2.54-8.5-6Z"/><path d="M18 10h.01"/><path d="M2 7l4.5 5L2 17"/></svg></span>Νηστείες</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>Καιρός</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>Αστρονομικά δεδομένα</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>Τηλέφωνα ανάγκης</span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span data-i="t1">Εορτολόγιο</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg></span><span data-i="t2">Αγιολόγιο</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span data-i="t3">Ονομαστικές εορτές</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></span><span data-i="t4">Γενέθλια</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span data-i="t5">Επέτειοι</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0-10 10h20A10 10 0 0 0 12 2z"/><path d="M12 12v7a2 2 0 0 0 4 0"/></svg></span><span data-i="t6">Αργίες</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span><span data-i="t7">Σημειωματάριο</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span data-i="t8">Βίοι Αγίων</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span><span data-i="t9">Εικόνες Αγίων</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg></span><span data-i="t10">Σαν σήμερα</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span data-i="t11">Παγκόσμιες ημέρες</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span data-i="t12">Αποφθέγματα</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6s-7.56-2.54-8.5-6Z"/><path d="M18 10h.01"/><path d="M2 7l4.5 5L2 17"/></svg></span><span data-i="t13">Νηστείες</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><span data-i="t14">Καιρός</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span data-i="t15">Αστρονομικά δεδομένα</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span data-i="t16">Τηλέφωνα ανάγκης</span></span>
           </div>
           <div class="ticker-group" aria-hidden="true">
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>Εορτολόγιο</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg></span>Αγιολόγιο</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>Ονομαστικές εορτές</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></span>Γενέθλια</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>Επέτειοι</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0-10 10h20A10 10 0 0 0 12 2z"/><path d="M12 12v7a2 2 0 0 0 4 0"/></svg></span>Αργίες</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span>Σημειωματάριο</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Βίοι Αγίων</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>Εικόνες Αγίων</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg></span>Σαν σήμερα</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>Παγκόσμιες ημέρες</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Αποφθέγματα</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6s-7.56-2.54-8.5-6Z"/><path d="M18 10h.01"/><path d="M2 7l4.5 5L2 17"/></svg></span>Νηστείες</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>Καιρός</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>Αστρονομικά δεδομένα</span>
-            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>Τηλέφωνα ανάγκης</span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span data-i="t1">Εορτολόγιο</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg></span><span data-i="t2">Αγιολόγιο</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span data-i="t3">Ονομαστικές εορτές</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></span><span data-i="t4">Γενέθλια</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span data-i="t5">Επέτειοι</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0-10 10h20A10 10 0 0 0 12 2z"/><path d="M12 12v7a2 2 0 0 0 4 0"/></svg></span><span data-i="t6">Αργίες</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span><span data-i="t7">Σημειωματάριο</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span data-i="t8">Βίοι Αγίων</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span><span data-i="t9">Εικόνες Αγίων</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg></span><span data-i="t10">Σαν σήμερα</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span data-i="t11">Παγκόσμιες ημέρες</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span data-i="t12">Αποφθέγματα</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6s-7.56-2.54-8.5-6Z"/><path d="M18 10h.01"/><path d="M2 7l4.5 5L2 17"/></svg></span><span data-i="t13">Νηστείες</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><span data-i="t14">Καιρός</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span data-i="t15">Αστρονομικά δεδομένα</span></span>
+            <span class="ticker-chip"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span data-i="t16">Τηλέφωνα ανάγκης</span></span>
           </div>
         </div>
       </div>
@@ -485,9 +566,18 @@
           <p data-i="h3p">Τα screenshots θα προστεθούν σύντομα.</p>
         </div>
         <div class="shots">
-          <div class="shot"><div><b data-i="sh">Σύντομα</b><span data-i="sh2">Screenshot 1</span></div></div>
-          <div class="shot"><div><b data-i="sh">Σύντομα</b><span data-i="sh3">Screenshot 2</span></div></div>
-          <div class="shot"><div><b data-i="sh">Σύντομα</b><span data-i="sh4">Screenshot 3</span></div></div>
+          <div class="shot">
+            <img class="shot-img" src="screenshots/el/1.webp" alt="Αρχική οθόνη της εφαρμογής Σήμερα με εορτολόγιο, ευαγγέλιο και πρόοδο έτους" width="720" height="1569" loading="lazy" decoding="async" />
+            <div class="shot-placeholder"><b data-i="sh">Σύντομα</b><span data-i="sh2">Screenshot 1</span></div>
+          </div>
+          <div class="shot">
+            <img class="shot-img" src="screenshots/el/2.webp" alt="Οθόνη επαφών με γενέθλια, ονομαστικές εορτές και επετείους" width="720" height="1564" loading="lazy" decoding="async" />
+            <div class="shot-placeholder"><b data-i="sh">Σύντομα</b><span data-i="sh3">Screenshot 2</span></div>
+          </div>
+          <div class="shot">
+            <img class="shot-img" src="screenshots/el/3.webp" alt="Μηνιαίο ημερολόγιο και λίστα συμβάντων" width="720" height="1569" loading="lazy" decoding="async" />
+            <div class="shot-placeholder"><b data-i="sh">Σύντομα</b><span data-i="sh4">Screenshot 3</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -495,11 +585,24 @@
     <section>
       <div class="wrap">
         <div class="band">
-          <h2 data-i="bt">Έρχεται στο Google Play</h2>
-          <p data-i="bp">Ετοιμάζουμε την πρώτη έκδοση. Το κουμπί θα ενεργοποιηθεί μόλις είναι διαθέσιμη.</p>
-          <div class="play" role="button" aria-disabled="true" tabindex="-1">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.6.8 1 .5l16-9.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5z"/></svg>
-            <span><small data-i="get">Διαθέσιμο στο</small><b>Google Play</b></span>
+          <h2 data-i="bt">Δοκίμασε το Σήμερα σε Closed Beta</h2>
+          <p data-i="bp">Η εφαρμογή διατίθεται σταδιακά στο Google Play πριν την ανοιχτή διάθεση. Ακολούθησε τα 3 βήματα με τον λογαριασμό Google του κινητού σου:</p>
+          <div class="beta-steps">
+            <ol>
+              <li><span data-i="bs1">Γίνε μέλος στο</span> <a href="https://groups.google.com/g/simera-beta-testers" target="_blank" rel="noopener noreferrer">Google Group (simera-beta-testers)</a>.</li>
+              <li><span data-i="bs2">Άνοιξε τον</span> <a href="https://play.google.com/apps/testing/com.dmcode.simera" target="_blank" rel="noopener noreferrer" data-i="bs2_link">σύνδεσμο εγγραφής δοκιμαστή (Opt-in)</a> <span data-i="bs2_end">και πάτησε «Become a tester».</span></li>
+              <li><span data-i="bs3">Κατέβασε την εφαρμογή από το</span> <a href="https://play.google.com/store/apps/details?id=com.dmcode.simera" target="_blank" rel="noopener noreferrer">Google Play</a>.</li>
+            </ol>
+          </div>
+          <div class="cta">
+            <a class="beta-btn" href="https://groups.google.com/g/simera-beta-testers" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span><small data-i="get_beta">Συμμετοχή σε</small><b data-i="beta_label">Closed Beta</b></span>
+            </a>
+            <a class="github-btn" href="https://github.com/DMCode9/Simera/releases" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              <span><small data-i="get_gh">Λήψη από</small><b>GitHub</b></span>
+            </a>
           </div>
         </div>
       </div>
@@ -508,8 +611,9 @@
 
   <div class="wrap">
     <footer>
-      <span>© 2026 Σήμερα</span>
+      <span data-i="copyright">© 2026 Σήμερα</span>
       <div class="footer-links" style="display: flex; gap: 1.25rem;">
+        <a href="Manual/" data-i="manual">Οδηγός Χρήσης</a>
         <a href="FAQ/" data-i="faq">Συχνές Ερωτήσεις (FAQ)</a>
         <a href="Privacy/" data-i="pp">Πολιτική Απορρήτου</a>
       </div>
@@ -518,17 +622,235 @@
 
   <script>
     (function () {
-      /* Live date in phone screen */
-      const el = document.getElementById('liveDate');
-      if (el) {
+      const TRANSLATIONS = {
+        el: {
+          title: 'Σήμερα — Το εορτολόγιο του αύριο... Σήμερα',
+          description: 'Σήμερα: 100% δωρεάν, χωρίς διαφημίσεις και trackers, παραμετροποιήσιμο εορτολόγιο και καθημερινό dashboard για Android.',
+          brand: 'Σήμερα',
+          nav_home: 'Αρχική',
+          nav_manual: 'Οδηγός Χρήσης',
+          nav_faq: 'FAQ',
+          nav_privacy: 'Απόρρητο',
+          nav_toggle_aria: 'Άνοιγμα μενού',
+          hero_lead: 'Το εορτολόγιο του αύριο...',
+          sub: 'Όλα όσα χρειάζεσαι για τη μέρα σου — offline, δωρεάν, χωρίς ίχνος διαφήμισης.',
+          get: 'Διαθέσιμο στο',
+          get_gh: 'Λήψη από',
+          get_beta: 'Συμμετοχή σε',
+          beta_label: 'Closed Beta',
+          soon: 'Κλειστή Beta σε εξέλιξη.',
+          soon2: 'Σταδιακή διάθεση στο Google Play μέσω του Google Group.',
+          f1_tag: 'ΔΩΡΕΑΝ',
+          f1_text: 'για πάντα',
+          f2_tag: 'ΜΗΔΕΝ',
+          f2_text: 'Διαφημίσεις & Trackers',
+          ticker_aria: 'Χαρακτηριστικά της εφαρμογής',
+          t1: 'Εορτολόγιο',
+          t2: 'Αγιολόγιο',
+          t3: 'Ονομαστικές εορτές',
+          t4: 'Γενέθλια',
+          t5: 'Επέτειοι',
+          t6: 'Αργίες',
+          t7: 'Σημειωματάριο',
+          t8: 'Βίοι Αγίων',
+          t9: 'Εικόνες Αγίων',
+          t10: 'Σαν σήμερα',
+          t11: 'Παγκόσμιες ημέρες',
+          t12: 'Αποφθέγματα',
+          t13: 'Νηστείες',
+          t14: 'Καιρός',
+          t15: 'Αστρονομικά δεδομένα',
+          t16: 'Τηλέφωνα ανάγκης',
+          h2: 'Απλή. Ελεύθερη. Δική σου.',
+          h2p: 'Τέσσερις βασικές αρχές που καθορίζουν κάθε απόφαση στη σχεδίαση της εφαρμογής.',
+          c1t: '100% δωρεάν',
+          c1p: 'Χωρίς συνδρομές, χωρίς αγορές μέσα στην εφαρμογή, χωρίς κρυμμένα κόστη. Όλα ανοιχτά για όλους.',
+          c2t: 'Χωρίς διαφημίσεις & trackers',
+          c2p: 'Καμία διαφήμιση και κανένας μηχανισμός παρακολούθησης. Τα δεδομένα σου μένουν αποκλειστικά στη συσκευή σου.',
+          c3t: '100% παραμετροποιήσιμη',
+          c3p: 'Προσάρμοσέ την στις δικές σου ανάγκες και στο δικό σου στυλ, ώστε να δείχνει και να λειτουργεί όπως θέλεις.',
+          c4t: 'Offline & Αστραπιαία',
+          c4p: 'Λειτουργεί πλήρως χωρίς σύνδεση στο internet, ανοίγει ακαριαία και δεν επιβαρύνει την μπαταρία της συσκευής σου.',
+          h3: 'Μια πρώτη ματιά',
+          h3p: 'Οι βασικές οθόνες της εφαρμογής.',
+          sh: 'Σύντομα',
+          sh2: 'Screenshot 1',
+          sh3: 'Screenshot 2',
+          sh4: 'Screenshot 3',
+          bt: 'Δοκίμασε το Σήμερα σε Closed Beta',
+          bp: 'Η εφαρμογή διατίθεται σταδιακά στο Google Play πριν την ανοιχτή διάθεση. Ακολούθησε τα 3 βήματα με τον λογαριασμό Google του κινητού σου:',
+          bs1: 'Γίνε μέλος στο',
+          bs2: 'Άνοιξε τον',
+          bs2_link: 'σύνδεσμο εγγραφής δοκιμαστή (Opt-in)',
+          bs2_end: 'και πάτησε «Become a tester».',
+          bs3: 'Κατέβασε την εφαρμογή από το',
+          copyright: '© 2026 Σήμερα',
+          manual: 'Οδηγός Χρήσης',
+          faq: 'Συχνές Ερωτήσεις (FAQ)',
+          pp: 'Πολιτική Απορρήτου'
+        },
+        en: {
+          title: 'Simera — Every day, something worth remembering',
+          description: 'Simera: 100% free, ad-free and tracker-free, customizable name day calendar and daily dashboard for Android.',
+          brand: 'Simera',
+          nav_home: 'Home',
+          nav_manual: 'User Manual',
+          nav_faq: 'FAQ',
+          nav_privacy: 'Privacy',
+          nav_toggle_aria: 'Open menu',
+          hero_lead: 'Every day, something worth remembering.',
+          sub: 'Everything you need for your day — offline, free, with zero ads.',
+          get: 'Get it on',
+          get_gh: 'Download on',
+          get_beta: 'Join the',
+          beta_label: 'Closed Beta',
+          soon: 'Closed Beta in progress.',
+          soon2: 'Rolling out gradually on Google Play via our Google Group.',
+          f1_tag: 'FREE',
+          f1_text: 'forever',
+          f2_tag: 'ZERO',
+          f2_text: 'Ads & Trackers',
+          ticker_aria: 'App features',
+          t1: 'Name Days',
+          t2: 'Synaxarion',
+          t3: 'Feast Days',
+          t4: 'Birthdays',
+          t5: 'Anniversaries',
+          t6: 'Public Holidays',
+          t7: 'Notebook',
+          t8: 'Saint Biographies',
+          t9: 'Saint Icons',
+          t10: 'On This Day',
+          t11: 'World Days',
+          t12: 'Quotes',
+          t13: 'Fasting',
+          t14: 'Weather',
+          t15: 'Astronomical Data',
+          t16: 'Emergency Numbers',
+          h2: 'Simple. Free. Yours.',
+          h2p: 'Four core principles that guide every decision in designing the app.',
+          c1t: '100% free',
+          c1p: 'No subscriptions, no in-app purchases, no hidden costs. Everything open to everyone.',
+          c2t: 'No ads & trackers',
+          c2p: 'Zero advertisements and zero tracking mechanisms. Your data stays strictly on your device.',
+          c3t: '100% customizable',
+          c3p: 'Tailor it to your own needs and style, so it looks and works just the way you want.',
+          c4t: 'Offline & Lightning-fast',
+          c4p: 'Works completely without an internet connection, opens instantly, and goes easy on your battery.',
+          h3: 'A first look',
+          h3p: 'The main screens of the app.',
+          sh: 'Coming soon',
+          sh2: 'Screenshot 1',
+          sh3: 'Screenshot 2',
+          sh4: 'Screenshot 3',
+          bt: 'Try Simera in Closed Beta',
+          bp: 'The app is rolling out gradually on Google Play ahead of the open release. Follow these 3 steps using your phone’s Google account:',
+          bs1: 'Join the',
+          bs2: 'Open the',
+          bs2_link: 'tester opt-in link',
+          bs2_end: 'and tap “Become a tester”.',
+          bs3: 'Download the app from',
+          copyright: '© 2026 Simera',
+          manual: 'User Manual',
+          faq: 'FAQ',
+          pp: 'Privacy Policy'
+        }
+      };
+
+      const SHOTS = {
+        el: [
+          { src: 'screenshots/el/1.webp', width: 720, height: 1569, alt: 'Αρχική οθόνη της εφαρμογής Σήμερα με εορτολόγιο, ευαγγέλιο και πρόοδο έτους' },
+          { src: 'screenshots/el/2.webp', width: 720, height: 1564, alt: 'Οθόνη επαφών με γενέθλια, ονομαστικές εορτές και επετείους' },
+          { src: 'screenshots/el/3.webp', width: 720, height: 1569, alt: 'Μηνιαίο ημερολόγιο και λίστα συμβάντων' }
+        ],
+        en: [
+          { src: 'screenshots/en/1.webp', width: 720, height: 1569, alt: 'Simera home screen with Synaxarion, Gospel readings, fasting, and year progress' },
+          { src: 'screenshots/en/2.webp', width: 720, height: 1569, alt: 'Simera daily dashboard with weather forecast, name days, and On This Day' },
+          { src: 'screenshots/en/3.webp', width: 720, height: 1569, alt: 'Monthly calendar and events list' }
+        ]
+      };
+
+      function updateLiveDate(lang) {
+        const el = document.getElementById('liveDate');
+        if (!el) return;
         try {
+          const locale = lang === 'en' ? 'en-GB' : 'el-GR';
           const now = new Date();
-          const day = now.toLocaleDateString('el-GR', { weekday: 'long' });
+          const day = now.toLocaleDateString(locale, { weekday: 'long' });
           const capitalizedDay = day.charAt(0).toUpperCase() + day.slice(1);
-          const datePart = now.toLocaleDateString('el-GR', { day: 'numeric', month: 'long' });
+          const datePart = now.toLocaleDateString(locale, { day: 'numeric', month: 'long' });
           el.innerHTML = capitalizedDay + ',<br>' + datePart;
         } catch (e) {}
       }
+
+      window.setLang = function (lang) {
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.el;
+        const activeLang = TRANSLATIONS[lang] ? lang : 'el';
+
+        document.documentElement.lang = activeLang;
+        document.title = dict.title;
+
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.setAttribute('content', dict.description);
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute('content', dict.title);
+        const twTitle = document.querySelector('meta[name="twitter:title"]');
+        if (twTitle) twTitle.setAttribute('content', dict.title);
+
+        const switcher = document.getElementById('switcher');
+        if (switcher) switcher.setAttribute('data-lang', activeLang);
+
+        ['el', 'en'].forEach(function (l) {
+          const btn = document.getElementById('btn-' + l);
+          if (btn) {
+            btn.classList.toggle('active', l === activeLang);
+            btn.setAttribute('aria-pressed', String(l === activeLang));
+          }
+        });
+
+        document.querySelectorAll('[data-i]').forEach(function (el) {
+          const key = el.getAttribute('data-i');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        const navToggle = document.querySelector('.nav-toggle');
+        if (navToggle) navToggle.setAttribute('aria-label', dict.nav_toggle_aria);
+        const tickerStrip = document.getElementById('tickerStrip');
+        if (tickerStrip) tickerStrip.setAttribute('aria-label', dict.ticker_aria);
+
+        updateLiveDate(activeLang);
+
+        const shotList = SHOTS[activeLang] || SHOTS.el;
+        document.querySelectorAll('.shot-img').forEach(function (img, idx) {
+          const item = shotList[idx];
+          if (item) {
+            img.setAttribute('src', item.src);
+            img.setAttribute('alt', item.alt);
+            img.setAttribute('width', String(item.width));
+            img.setAttribute('height', String(item.height));
+          }
+        });
+
+        try {
+          localStorage.setItem('simera_lang', activeLang);
+        } catch (e) {}
+      };
+
+      /* Initialize language from query param or localStorage */
+      let initialLang = 'el';
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get('lang');
+        const savedLang = localStorage.getItem('simera_lang');
+        if (qLang === 'en' || qLang === 'el') {
+          initialLang = qLang;
+        } else if (savedLang === 'en' || savedLang === 'el') {
+          initialLang = savedLang;
+        }
+      } catch (e) {}
+      window.setLang(initialLang);
 
       /* Mobile hamburger menu */
       const toggle = document.querySelector('.nav-toggle');
